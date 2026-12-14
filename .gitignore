@@ -2,6 +2,9 @@
 /config.php
 /install.lock
 
+# 本地专用组件，不随仓库发布（本机保留，不提交）
+/license_bridge.php
+
 # 运行时与用户上传内容
 /uploads/
 /runtime/

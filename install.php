@@ -59,10 +59,6 @@ function build_config($p) {
     $c .= "define('CMS_SITE_TITLE', '" . esc_sq($p['site_title']) . "');\n\n";
     $c .= "// 默认前台模板（default = 站群内容模板；如需官网落地页可在后台把站点模板改为 doukai）\n";
     $c .= "define('CMS_DEFAULT_TEMPLATE', 'default');\n\n";
-    $c .= "// ==================== 授权桥接（可选，默认关闭：CMS 免费使用）====================\n";
-    $c .= "define('CMS_LICENSE_ENABLE', false);\n";
-    $c .= "define('CMS_LICENSE_VERIFY_URL', 'https://www.vdouk.cn/license/verify.php');\n";
-    $c .= "define('CMS_LICENSE_CACHE_HOURS', 24);\n";
     return $c;
 }
 
@@ -247,28 +243,6 @@ function guess_base_url() {
     return ($https ? 'https://' : 'http://') . $host . $path;
 }
 
-// 向授权后台注册同名 CMS 试用码（7 天、仅限新注册用户）；best-effort，失败静默，不影响安装
-function dk_register_cms($key, $baseUrl) {
-    $url = 'https://www.vdouk.cn/license/verify.php';
-    $body = json_encode(['action' => 'register_cms', 'key' => $key, 'domain' => $baseUrl, 'days' => 7]);
-    try {
-        if (function_exists('curl_init')) {
-            $ch = curl_init($url);
-            curl_setopt_array($ch, [
-                CURLOPT_POST => true, CURLOPT_POSTFIELDS => $body,
-                CURLOPT_HTTPHEADER => ['Content-Type: application/json'],
-                CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 8,
-                CURLOPT_SSL_VERIFYPEER => false, CURLOPT_SSL_VERIFYHOST => 0,
-            ]);
-            curl_exec($ch);
-            curl_close($ch);
-        } else {
-            $ctx = stream_context_create(['http' => ['method' => 'POST', 'header' => "Content-Type: application/json\r\n", 'content' => $body, 'timeout' => 8]]);
-            @file_get_contents($url, false, $ctx);
-        }
-    } catch (Throwable $e) {}
-}
-
 // ---- AJAX：测试数据库连接 ----
 if (($_GET['action'] ?? '') === 'test') {
     header('Content-Type: application/json; charset=utf-8');
@@ -338,8 +312,6 @@ if (($_POST['action'] ?? '') === 'install') {
                 throw new Exception('config.php 不可写，请手动将以下内容写入 config.php 后重试（不删库）');
             }
             @file_put_contents($LOCK, 'installed at ' . date('c') . ' base=' . $p['base_url']);
-            // 向授权后台注册同名 CMS 试用码（7 天、仅限新注册用户）；失败不影响安装
-            dk_register_cms($p['api_key'], $p['base_url']);
             $done = true; $step = 3;
         } catch (Exception $e) {
             $errMsg = $e->getMessage();
