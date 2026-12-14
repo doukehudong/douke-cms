@@ -39,6 +39,11 @@
 .dk-flinks-l a:hover{color:#c7d2fe}
 @media(max-width:600px){.dk-flinks{margin-top:18px;padding-top:14px}.dk-flinks-l a + a::before{margin:0 8px}}
 
+/* 商业许可署名：页脚保留兜客CMS版权，禁止去除 */
+.dk-credit{margin-top:12px;color:#7c85a8;font-size:12.5px;line-height:1.8}
+.dk-credit a{color:#9aa3c7;text-decoration:underline;text-underline-offset:3px}
+.dk-credit a:hover{color:#c7d2fe}
+
 /* ===== 首屏：主张单行 + mock 右移（2026-12-03 重做） ===== */
 .hero-inner{grid-template-columns:minmax(0,1.24fr) minmax(340px,.76fr);gap:28px}
 .hero h1{font-size:40px;line-height:1.22;letter-spacing:-.5px;white-space:nowrap}

@@ -88,6 +88,7 @@ function dk_date_bar($base, $r, $extraQs) {
         . '<input type="date" name="ds" value="' . h($r['start']) . '" style="' . $inp . '">'
         . '<span>至</span>'
         . '<input type="date" name="de" value="' . h($r['end']) . '" style="' . $inp . '"></span>';
+    $h .= '<button type="submit" class="btn btn-primary btn-sm" style="padding:3px 14px;font-size:12.5px">查询</button>';
     $h .= '<span style="font-size:12.5px;color:#64748b">当前：<b style="color:#2563eb">' . h($r['label']) . '</b></span>';
     return $h . '</div>';
 }
@@ -416,7 +417,8 @@ function dk_crawler_render($pdo, $kind, $sites) {
     $h .= '<div class="alert-ok" style="background:#eef3fd;border-color:#dbeafe;color:#3730a3">' . ($isAi
         ? 'AI 来源爬虫实时日志：记录豆包(字节/抖音AI)、ChatGPT、Claude、Perplexity、Gemini 等 AI 爬虫抓取，用于评估 AI 爬虫抓取与优化效果。'
         : '搜索引擎爬虫实时日志：记录百度、搜狗、360、必应、谷歌等搜索蜘蛛的抓取。')
-        . '<br><span style="font-size:12px;opacity:.85">明细仅保留近 ' . intval(cms_setting('crawler_keep_days','7')) . ' 天；更早记录已按天汇总进「累计抓取」与「来源分布」，不再逐条展示。</span></div>';
+        . '<br><span style="font-size:12px;opacity:.85">明细仅保留近 ' . intval(cms_setting('crawler_keep_days','7')) . ' 天；更早记录已按天汇总进「累计抓取」与「来源分布」，不再逐条展示。</span>'
+        . '<br><span style="font-size:12px;opacity:.85">日期筛选：选择起止日期后点「查询」，或点上方快捷范围；来源与关键词筛选会保留当前日期范围。</span></div>';
 
     // v1.11：图标 KPI 卡（点击切换时间范围；近 7 天卡带迷你趋势线）
     $series7 = dk_series7($pdo, $kind);
@@ -563,7 +565,8 @@ function dk_visit_render($pdo, $sites) {
     if (isset($_GET['cleaned'])) $h .= '<div class="alert-ok" style="background:#eff6ff;border-color:#bfdbfe;color:#1d4ed8">已清理 ' . intval($_GET['cleaned']) . ' 条历史采集/蜘蛛垃圾记录。</div>';
     $h .= '<div class="alert-ok" style="background:#ecfdf5;border-color:#d1fae5;color:#047857">网站真实访问统计：记录每一位访客的访问（页面、来源、设备、系统、浏览器、IP），用于分析流量与来源效果。'
         . '<br><span style="font-size:12px;opacity:.85">说明：IP 能否取到真实值取决于你服务器的部署方式——站点若在 CDN / 高防 / 反向代理之后且未透传真实 IP，源站记录到的会是代理节点 IP（多行显示同一个 IP 即属此情况），这是环境限制，不是统计出错。</span>'
-        . '<br><span style="font-size:12px;opacity:.85">访客按 1/' . intval(cms_setting('crawler_sample_rate','10')) . ' 抽样记录；明细仅保留近 ' . intval(cms_setting('crawler_keep_days','7')) . ' 天，更早记录已汇总进「累计」次数，不再逐条展示。</span></div>';
+        . '<br><span style="font-size:12px;opacity:.85">访客按 1/' . intval(cms_setting('crawler_sample_rate','10')) . ' 抽样记录；明细仅保留近 ' . intval(cms_setting('crawler_keep_days','7')) . ' 天，更早记录已汇总进「累计」次数，不再逐条展示。</span>'
+        . '<br><span style="font-size:12px;opacity:.85">日期筛选：选择「起止日期」后点右侧「查询」；或直接点上方的「今日 / 昨日 / 近 7 天 / 近 30 天」快捷范围。设备、来源与关键词筛选会保留当前日期范围。</span></div>';
     // v1.11：图标 KPI 卡（点击切换时间范围；近 7 天卡带迷你趋势线）
     $series7 = dk_series7($pdo, 'human');
     $kcards = [

@@ -1414,6 +1414,10 @@ function cms_setting_save($k, $v) {
     // 同步内存缓存，避免同一次请求内「保存后仍读到旧值」
     if (isset($GLOBALS['_cms_settings_cache']) && is_array($GLOBALS['_cms_settings_cache'])) $GLOBALS['_cms_settings_cache'][$k] = (string)$v;
 }
+// 商业许可要求的页脚署名：所有由兜客CMS生成的站点都必须保留，禁止去除。
+function cms_footer_credit_html() {
+    return '<div class="dk-credit">本站基于：<a href="https://www.vdouk.cn/cms/index.html" target="_blank" rel="noopener noreferrer">兜客CMS城市分站建站系统</a>搭建V1.1</div>';
+}
 
 // ==================== 多语言（v2026.09.29：中英文切换）====================
 // 后台「系统参数 → 多语言设置」：

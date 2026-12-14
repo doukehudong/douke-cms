@@ -225,6 +225,8 @@ function tpl_default_foot($vars) {
         $h .= "\n" . '      <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener" title="ICP/IP地址/域名信息备案管理系统">' . cms_e($__icp) . '</a>';
     }
     $h .= "\n" . '    </div>';
+    // 商业许可署名：免费使用，但必须保留页脚版权，禁止去除。
+    $h .= "\n" . cms_footer_credit_html();
     $h .= "\n" . '  </div>' . "\n" . '</footer>';
 
     // v2026.11.06 内容声明 + 举报：放在页脚之后（移动端跟随文档流固定在页面最底部，不再悬浮遮挡画面；桌面仍固定悬浮）

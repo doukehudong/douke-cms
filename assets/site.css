@@ -199,6 +199,8 @@ img{max-width:100%}
 .dk-footer a{color:#93a5c9}
 .dk-footer .seo{margin-top:8px}
 .dk-footer .seo a{color:#93a5c9;margin:0 8px}
+.dk-footer .dk-credit{margin-top:10px;color:#7f91b8;font-size:12.5px}
+.dk-footer .dk-credit a{color:#a9b8dc;text-decoration:underline;text-underline-offset:3px}
 
 /* ---------- 询盘浮窗 ---------- */
 .dk-inq{position:fixed;right:22px;bottom:22px;width:330px;z-index:80;font-size:14px}

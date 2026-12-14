@@ -207,6 +207,10 @@ function tpl_doukai_home($vars, $tree, $arts) {
             $html = str_replace('</footer>', '<div class="dk-flinks"><span class="dk-flinks-t">友情链接：</span><span class="dk-flinks-l">' . $dkFlItems . '</span></div></footer>', $html);
         }
     }
+    // 商业许可署名：首页页脚也必须保留，禁止去除。
+    if (strpos($html, '</footer>') !== false) {
+        $html = str_replace('</footer>', cms_footer_credit_html() . '</footer>', $html);
+    }
     // v2026.09.29：多语言 —— <html lang> 按当前语言输出（英文模式为 en）。
     // 用宽容正则：线上 page.html 可能被官网同步流程改写（如带 style 属性或大小写不同），
     // 固定字符串 str_ireplace('＜html lang="zh-CN"＞') 匹配不到时英文模式的 lang 会漏改
