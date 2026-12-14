@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>兜客CMS 部署教程 · 从下载到上线</title>
+<meta name="description" content="兜客CMS 城市分站站群系统部署教程：环境要求、上传安装包、install.php 安装向导、伪静态配置、后台登录、建站与城市分站、继承设置、链接模式、SEO 与询盘配置。">
+<meta name="keywords" content="兜客CMS,部署教程,安装,站群,城市分站,伪静态,install.php">
+<link rel="icon" href="https://22044679.s21i.faiusr.com/5/ABUIABAFGAAgpZ_G0wYohZD0nwQwIDgg.ico" type="image/x-icon">
+<script src="/dkauth.js"></script>
+<style>
+:root{--indigo:#4f46e5;--violet:#7c3aed;--amber:#f59e0b;--ink:#0f172a;--muted:#64748b;--line:#e7eaf3;--bg:#fff;--bg-soft:#f7f8fc;--shadow:0 10px 30px rgba(30,41,80,.10);--radius:16px}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.8;-webkit-font-smoothing:antialiased}a{color:var(--indigo);text-decoration:none}
+.wrap{max-width:1000px;margin:0 auto;padding:0 22px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 26px;border-radius:999px;font-weight:700;font-size:14px;transition:.25s;cursor:pointer;border:none}
+.btn-primary{background:linear-gradient(135deg,var(--amber),#fb923c);color:#3a2400;box-shadow:0 10px 24px rgba(245,158,11,.3)}
+.btn-primary:hover{transform:translateY(-2px)}
+nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(10px);background:rgba(255,255,255,.93);border-bottom:1px solid var(--line)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+.brand{font-weight:800;font-size:15px;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.logo{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--indigo),var(--violet));color:#fff;font-weight:900}
+.nav-links{display:flex;gap:16px;font-size:13px;color:var(--muted);font-weight:600;white-space:nowrap}
+.nav-links a:hover{color:var(--indigo)}
+.hero{background:radial-gradient(800px 400px at 80% -10%,rgba(124,58,237,.3),transparent),linear-gradient(160deg,#0b1020,#1b1240);color:#fff;padding:52px 0 56px}
+.hero h1{font-size:34px;font-weight:900;line-height:1.25}
+.hero .grad{background:linear-gradient(120deg,#a5b4fc,#fcd34d);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin-top:14px;color:#c4cbe6;font-size:15.5px;max-width:640px}
+.hero .meta{margin-top:20px;display:flex;gap:22px;flex-wrap:wrap;font-size:13px;color:#9aa3c7}
+.hero .meta b{color:#fff}
+main{padding:34px 0 70px}
+.toc{background:var(--bg-soft);border:1px solid var(--line);border-radius:var(--radius);padding:20px 24px;margin-bottom:34px}
+.toc b{font-size:14px}.toc ol{margin:10px 0 0 20px;columns:2;font-size:13.5px}.toc li{margin:4px 0}
+.sec{margin-bottom:36px;scroll-margin-top:80px}
+.sec h2{font-size:23px;font-weight:900;margin-bottom:6px;padding-bottom:10px;border-bottom:2px solid var(--line)}
+.sec h3{font-size:17px;font-weight:800;margin:22px 0 8px;color:var(--indigo)}
+.sec p{margin:10px 0;color:#334155;font-size:15px}
+.sec ul,.sec ol{margin:10px 0 10px 24px}.sec li{margin:6px 0;color:#334155;font-size:15px}
+.hl{background:#eef2ff;color:#3730a3;padding:2px 7px;border-radius:6px;font-weight:700;font-size:13.5px}
+code{background:#f1f5f9;color:#b45309;padding:2px 7px;border-radius:5px;font-size:13px;word-break:break-all}
+.box{border-radius:12px;padding:14px 18px;margin:16px 0;font-size:14px;line-height:1.8}
+.box.tip{background:#f0fdf4;border:1px solid #bbf7d0;color:#166534}
+.box.warn{background:#fffbeb;border:1px solid #fde68a;color:#92400e}
+.box.info{background:#eef2ff;border:1px solid #c7d2fe;color:#3730a3}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px}
+th,td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
+th{background:var(--bg-soft);font-weight:800}
+.steps{counter-reset:s;margin:18px 0}
+.step{position:relative;background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 20px 16px 60px;margin-bottom:14px;box-shadow:0 2px 10px rgba(30,41,80,.05)}
+.step::before{counter-increment:s;content:counter(s);position:absolute;left:18px;top:20px;width:28px;height:28px;border-radius:9px;background:linear-gradient(135deg,var(--indigo),var(--violet));color:#fff;font-weight:900;display:grid;place-items:center;font-size:14px}
+.step b{display:block;font-size:16px;margin-bottom:4px}.step p{margin:4px 0;font-size:14px;color:var(--muted)}
+footer{background:#0b1020;color:#9aa3c7;text-align:center;padding:30px 0;font-size:13.5px}
+footer a{color:#9aa3c7}
+@media(max-width:880px){.nav-links{display:none}.hero h1{font-size:26px}.toc ol{columns:1}.step{padding-left:20px}.step::before{position:static;margin-bottom:8px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap nav-inner">
+  <div class="brand"><span class="logo">兜</span> 兜客CMS · 部署教程</div>
+  <div class="nav-links"><a href="#prepare">环境准备</a><a href="#install">安装步骤</a><a href="#config">后台配置</a><a href="#sites">建站 / 分站</a><a href="#faq">常见问题</a></div>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <h1>兜客CMS <span class="grad">部署教程</span></h1>
+  <p>从下载安装包到城市分站上线，跟着这篇走一遍即可。兜客CMS 是纯 PHP + MySQL 的网站站群系统，无需授权码、免费使用，部署在你自己的虚拟主机或服务器上。</p>
+  <div class="meta"><span>预计用时 <b>10~15 分钟</b></span><span>难度 <b>零基础可做</b></span><span>本教程对应 <b>兜客CMS v1.11</b></span></div>
+</div></header>
+
+<main><div class="wrap">
+
+<div class="toc">
+  <b>📋 本教程目录</b>
+  <ol>
+    <li><a href="#prepare">一、环境准备与下载</a></li>
+    <li><a href="#install">二、安装步骤（install.php 向导）</a></li>
+    <li><a href="#rewrite">三、伪静态配置（可选但推荐）</a></li>
+    <li><a href="#login">四、登录后台</a></li>
+    <li><a href="#config">五、基础配置</a></li>
+    <li><a href="#sites">六、建站与城市分站</a></li>
+    <li><a href="#content">七、发布内容</a></li>
+    <li><a href="#seo">八、SEO / 多语言 / 询盘</a></li>
+    <li><a href="#upgrade">九、后续升级（一键自助更新）</a></li>
+    <li><a href="#faq">十、常见问题</a></li>
+  </ol>
+</div>
+
+<section class="sec" id="prepare">
+  <h2>一、环境准备与下载</h2>
+  <h3>1. 运行环境要求</h3>
+  <table>
+    <tr><th>项目</th><th>要求</th></tr>
+    <tr><td>PHP</td><td>7.4 及以上（推荐 8.0+）</td></tr>
+    <tr><td>数据库</td><td>MySQL 5.7 及以上 / MariaDB 10.2+</td></tr>
+    <tr><td>PHP 扩展</td><td>PDO、pdo_mysql（安装向导会自动检测）</td></tr>
+    <tr><td>Web 服务器</td><td>Apache / Nginx / IIS 均可（附伪静态规则）</td></tr>
+    <tr><td>目录权限</td><td>站点根目录可写（安装时生成 config.php 与 install.lock）</td></tr>
+  </table>
+  <h3>2. 下载安装包</h3>
+  <p>回到 <a href="/cms/">兜客CMS 介绍页</a>，注册 / 登录后点击「下载安装包」，得到 <code>兜客CMS站群系统-v1.11.zip</code>。解压后应看到 <code>install.php</code>、<code>admin.php</code>、<code>index.php</code>、<code>config.php</code> 等文件。</p>
+  <div class="box warn">⚠️ 请把解压后的<strong>文件</strong>上传到站点根目录（即通过 <code>你的域名.com/install.php</code> 能直接访问到 install.php），不要多套一层文件夹。</div>
+</section>
+
+<section class="sec" id="install">
+  <h2>二、安装步骤（install.php 向导）</h2>
+  <div class="steps">
+    <div class="step"><b>上传文件</b><p>把安装包解压后的全部文件上传到虚拟主机 / 服务器站点根目录。</p></div>
+    <div class="step"><b>打开安装向导</b><p>浏览器访问 <code>https://你的域名.com/install.php</code>，进入三步安装向导；第一步会自动检测 PHP 版本、PDO 扩展与目录可写权限，全部通过点「下一步」。</p></div>
+    <div class="step"><b>填写数据库与站点信息</b><p>按实际填写：数据库地址（一般 <code>127.0.0.1</code>）、端口（<code>3306</code>）、数据库名（不存在会自动创建）、数据库账号与密码；再设置后台管理员账号（11 位手机号）、登录密码、API Key（可留默认自动生成）、站点地址与站点标题。可先点「测试数据库连接」确认无误。</p></div>
+    <div class="step"><b>完成安装</b><p>点「开始安装」，系统自动建库建表、写入配置并锁定安装入口。完成后页面会显示后台地址、管理员账号和 API Key，请复制保存。</p></div>
+  </div>
+  <div class="box tip">✅ 安装完成后 <code>install.php</code> 自动失效（生成 install.lock），防止被重复安装。若需重装，删除 <code>install.lock</code> 即可。</div>
+  <div class="box info">💡 安装包内的 <code>config.php</code> 是占位默认值，安装向导会根据你填写的信息自动覆盖，无需手动修改。数据库凭据以你填写的为准。</div>
+</section>
+
+<section class="sec" id="rewrite">
+  <h2>三、伪静态配置（可选但推荐）</h2>
+  <p>配置伪静态后，文章、栏目、分站会使用更友好的网址（如 <code>/news/1.html</code>、<code>/城市slug/</code>），利于搜索引擎收录。不配置也能用，只是 URL 带 <code>?p=</code> 参数。</p>
+  <h3>Apache（含 .htaccess 的主机）</h3>
+  <p>安装包已自带 <code>.htaccess</code>，上传到站点根目录即可生效，<strong>无需额外操作</strong>。若主机不读取 .htaccess，需在主机面板开启伪静态 / 允许 .htaccess 覆盖。</p>
+  <h3>Nginx</h3>
+  <p>在主机面板伪静态里加入以下规则（把域名换成你自己的）：</p>
+  <pre style="background:#0f172a;color:#a5f3fc;padding:16px;border-radius:10px;font-size:12.5px;overflow:auto;line-height:1.6">location / {
+  if (!-f $request_filename) { rewrite ^/(.*)$ /index.php?p=$1 last; }
+}
+# 或按栏目 / 文章 / 分站拆分规则，详见安装包 web.config 注释</pre>
+  <h3>IIS</h3>
+  <p>安装包自带 <code>web.config</code>，含 URL 重写规则，上传到根目录即可。</p>
+</section>
+
+<section class="sec" id="login">
+  <h2>四、登录后台</h2>
+  <p>访问 <code>https://你的域名.com/admin.php</code>，用安装时设置的<strong>管理员账号（手机号）+ 登录密码</strong>登录。后台顶部导航包含：概览、站点管理、导航栏目、文章、产品、问答、单页、素材库、询盘、投诉、友情链接、访问统计、基本设置。</p>
+  <div class="box tip">💡 也可在网址后加 <code>?key=你的APIKey</code> 用 API Key 一键登录（供熟悉 CMS 的人员使用）。</div>
+</section>
+
+<section class="sec" id="config">
+  <h2>五、基础配置</h2>
+  <p>进入「基本设置」，按需完成：</p>
+  <ul>
+    <li><strong>基础信息</strong>：站点名称、Logo、favicon、备案号、客服信息等；</li>
+    <li><strong>搜索 / AI 优化</strong>：sitemap、llms.txt、robots.txt 相关设置；</li>
+    <li><strong>TDK 搜索优化</strong>：首页 / 栏目 / 文章的标题与描述模板；</li>
+    <li><strong>多语言设置</strong>：开启中英双语与 <code>/en/</code> 前缀路由；</li>
+    <li><strong>分站链接模式</strong>：路径模式（<code>/城市slug/</code>）或泛域名模式（<code>城市.你的域名.com</code>）；</li>
+    <li><strong>Webhook 通知</strong>：配置询盘 / 投诉实时推送到企业微信 / 飞书 / 钉钉；</li>
+    <li><strong>AI 接口开放</strong>：获取 MCP / API 地址与 Key，供 AI 自动写文章入库。</li>
+  </ul>
+</section>
+
+<section class="sec" id="sites">
+  <h2>六、建站与城市分站</h2>
+  <h3>1. 主站与栏目</h3>
+  <p>安装时已自动建好主站与「新闻资讯」栏目。进入「站点管理 → 站点列表」可编辑主站名称；「导航栏目」里添加栏目（如服务介绍、案例、关于我们），前台导航会自动显示。</p>
+  <h3>2. 批量创建城市分站</h3>
+  <p>进入「站点管理 → 多城市分站」，可按省 / 市批量生成城市分站。每个分站的 <code>{{city}}</code> 等地区变量会按访问的分站自动替换成当地名称。</p>
+  <h3>3. 继承与独立</h3>
+  <table>
+    <tr><th>站点设置</th><th>效果</th></tr>
+    <tr><td>继承父站（默认）</td><td>内容只在主站存一份，子站前台自动读取主站内容；主站改一次，全部分站同步更新</td></tr>
+    <tr><td>本站独立内容</td><td>在任意一层截断继承链，该站内容独立维护，不受主站影响</td></tr>
+  </table>
+  <div class="box info">💡 内容只在主站维护一份，是站群最省心的用法；确实需要差异化的城市站再设为独立。</div>
+</section>
+
+<section class="sec" id="content">
+  <h2>七、发布内容</h2>
+  <p>进入「文章 → 添加文章」写文章，正文支持富文本排版（标题、加粗、图片、链接等）。发布时选择挂到哪个栏目的站点下，主站文章会被继承它的城市分站自动展示。</p>
+  <p>还可以：<strong>产品</strong>管理产品条目、<strong>问答</strong>维护 FAQ、<strong>单页</strong>做 About / 联系页、<strong>素材库</strong>统一管理配图。若配置了「AI 接口开放」，AI Agent 可直接把写好的文章通过 MCP 写入指定栏目。</p>
+</section>
+
+<section class="sec" id="seo">
+  <h2>八、SEO / 多语言 / 询盘</h2>
+  <ul>
+    <li><strong>SEO 文件</strong>：站点根目录自动生成 <code>sitemap.xml</code>、<code>llms.txt</code>、<code>robots.txt</code>，提交给搜索引擎与 AI 平台；</li>
+    <li><strong>多语言</strong>：开启双语后，<code>/en/</code> 为英文站，中英页面自动带 hreflang 标记；</li>
+    <li><strong>询盘 / 投诉</strong>：在「询盘 → 询盘设置」配置表单字段，在「基本设置 → Webhook 通知」配置机器人，客户留资实时推送；</li>
+    <li><strong>访问统计</strong>：「网站访问统计」里可看真实访问、搜索引擎爬虫与 AI 来源爬虫日志。</li>
+  </ul>
+</section>
+
+<section class="sec" id="upgrade">
+  <h2>九、后续升级（一键自助更新）</h2>
+  <p>已安装的站点出新版本后，<strong>无需重新走安装流程，也不会覆盖你的数据库和文章</strong>。v1.9 起安装包内已自带升级器；老版本站点只需单独上传一个升级文件即可。</p>
+  <div class="steps">
+    <div class="step"><b>1. 上传升级器</b><p>老版本站点：从 <a href="/cms/">兜客CMS 介绍页</a> 下载 <code>update.php</code>，用 FTP 传到站点根目录（与 <code>admin.php</code> 同级）。v1.9 及以后新装的站点已自带，跳过此步。</p></div>
+    <div class="step"><b>2. 访问升级器</b><p>浏览器打开 <code>https://你的域名.com/update.php</code>，用后台管理员账号密码登录。</p></div>
+    <div class="step"><b>3. 检查更新</b><p>页面显示当前版本与官网最新版本。若有新版本，点「立即升级」。</p></div>
+    <div class="step"><b>4. 自动完成</b><p>升级器自动从官网下载更新包、校验 SHA256、备份现有程序文件后覆盖。<code>config.php</code>、<code>install.lock</code>、<code>uploads/</code>、自定义模板等客户数据一律不动，数据库新字段由程序自动补齐。</p></div>
+  </div>
+  <div class="box warn">⚠️ 升级前会自动生成备份。若升级后站点异常，在升级器页面「历史备份」处点「回滚到此版本」即可恢复。升级后若后台样式未变，按 Ctrl+F5 强制刷新浏览器缓存。</div>
+  <div class="box">💡 升级器需要服务器开启 PHP 的 <code>zip</code> 扩展并能访问外网；若提示无法连接官网，多为服务器禁用了外网访问，可改为手动下载新包覆盖（保留 <code>config.php</code> 不覆盖即可）。</div>
+</section>
+
+<section class="sec" id="faq">
+  <h2>十、常见问题</h2>
+  <div class="box">
+    <p><strong>Q：兜客CMS 需要授权码吗？</strong><br>A：不需要。兜客CMS 免费使用、无需授权码，安装即用，全部功能开放。</p>
+    <p><strong>Q：访问 install.php 提示已安装？</strong><br>A：说明之前装过。删除站点根目录的 <code>install.lock</code> 可重新安装（会覆盖配置，谨慎操作）。</p>
+    <p><strong>Q：页面样式错乱 / 网址带 ?p= 参数？</strong><br>A：伪静态未生效。Apache 确认 .htaccess 已上传且主机允许覆盖；Nginx / IIS 按第三步配置伪静态。</p>
+    <p><strong>Q：城市分站没有同步主站内容？</strong><br>A：检查该站是否被设为「本站独立内容」；另确认主站文章已发布且挂在正确栏目。</p>
+    <p><strong>Q：想用泛域名访问分站？</strong><br>A：在「基本设置 → 分站链接模式」选泛域名模式，并把 <code>*.你的域名.com</code> 解析到主机。</p>
+    <p><strong>Q：和兜客AI 插件是什么关系？</strong><br>A：兜客AI 是浏览器插件（AI 写作与多平台发布），兜客CMS 是网站站群系统（内容落站与城市分站），两者通过 API / MCP 对接，也可各自独立使用。插件教程请见 <a href="https://www.vdouk.cn/jiaocheng.html" target="_blank">兜客AI 使用教程</a>。</p>
+  </div>
+</section>
+
+<div style="text-align:center;margin:30px 0">
+  <a href="/cms/" class="btn btn-primary">← 返回兜客CMS 介绍页</a>
+</div>
+
+</div></main>
+
+<footer><div class="wrap">
+  <div>© 2026 兜客AI · 兜客CMS 城市分站站群系统 · 部署教程</div>
+  <div style="margin-top:8px"><a href="/">兜客AI 官网</a> ｜ <a href="https://www.vdouk.cn/jiaocheng.html">兜客AI 插件教程</a></div>
+</div></footer>
+</body>
+</html>

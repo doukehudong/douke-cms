@@ -1,0 +1,147 @@
+-- GEO CMS 全量建表脚本（MySQL 5.7+，因用到 JSON 列）
+-- 推荐方式：直接访问 install.php 走网页安装向导，无需手动执行本文件。
+-- 手动部署时：先改 config.php，再执行本脚本，最后在 geo-cms 目录创建空文件 install.lock。
+CREATE DATABASE IF NOT EXISTS geo_cms DEFAULT CHARSET utf8mb4;
+USE geo_cms;
+
+CREATE TABLE IF NOT EXISTS sites (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  parent_id INT NOT NULL DEFAULT 0,
+  level ENUM('main','province','city','district') NOT NULL DEFAULT 'main',
+  name VARCHAR(120) NOT NULL,
+  slug VARCHAR(120) NOT NULL,
+  domain VARCHAR(255) NOT NULL DEFAULT '',
+  tdk_title VARCHAR(255) NOT NULL DEFAULT '',
+  tdk_keywords VARCHAR(255) NOT NULL DEFAULT '',
+  tdk_description VARCHAR(500) NOT NULL DEFAULT '',
+  vars JSON COMMENT 'GEO 模板变量字典',
+  inherit TINYINT NOT NULL DEFAULT 1 COMMENT '1=继承父站内容（站群公用），0=本站独立内容',
+  status TINYINT NOT NULL DEFAULT 1,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  KEY (parent_id), KEY (slug)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS categories (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  site_id INT NOT NULL,
+  parent_id INT NOT NULL DEFAULT 0,
+  type ENUM('news','product','faq','page') NOT NULL DEFAULT 'news',
+  name VARCHAR(120) NOT NULL,
+  slug VARCHAR(120) NOT NULL,
+  sort_order INT NOT NULL DEFAULT 0 COMMENT '导航排序（数字越小越靠前）',
+  tdk_title VARCHAR(255) NOT NULL DEFAULT '',
+  tdk_keywords VARCHAR(255) NOT NULL DEFAULT '',
+  tdk_description VARCHAR(500) NOT NULL DEFAULT '',
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  KEY (site_id), KEY (slug)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS articles (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  site_id INT NOT NULL,
+  category_id INT NOT NULL DEFAULT 0,
+  type VARCHAR(20) NOT NULL DEFAULT 'news' COMMENT '内容类型：news/product/faq/page',
+  extra TEXT NULL COMMENT '类型专属字段 JSON（产品价格/规格、单页路径等）',
+  ext_id VARCHAR(120) NOT NULL DEFAULT '' COMMENT '兜客AI 幂等ID',
+  title VARCHAR(255) NOT NULL,
+  content LONGTEXT,
+  summary TEXT,
+  author VARCHAR(120) NOT NULL DEFAULT '' COMMENT '作者（第三方平台 webhook 的 author_id）',
+  cover VARCHAR(500) NOT NULL DEFAULT '',
+  keywords JSON,
+  tdk JSON,
+  images JSON,
+  status ENUM('draft','publish') NOT NULL DEFAULT 'publish',
+  pinned TINYINT NOT NULL DEFAULT 0 COMMENT '1=置顶',
+  url VARCHAR(500) NOT NULL DEFAULT '',
+  indexed TINYINT NOT NULL DEFAULT 0,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  UNIQUE KEY (site_id, ext_id),
+  KEY (site_id), KEY (status), KEY idx_type (type)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS api_keys (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  key_value VARCHAR(64) NOT NULL,
+  scope_sites VARCHAR(255) NOT NULL DEFAULT '*',
+  quota INT NOT NULL DEFAULT 0,
+  expires_at DATETIME DEFAULT NULL,
+  status TINYINT NOT NULL DEFAULT 1,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE KEY (key_value)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS internal_links (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  site_id INT NOT NULL DEFAULT 0 COMMENT '0=全局生效',
+  keyword VARCHAR(120) NOT NULL,
+  url VARCHAR(500) NOT NULL,
+  UNIQUE KEY uk_site_kw (site_id, keyword)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS leads (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  site_id INT NOT NULL DEFAULT 0,
+  name VARCHAR(120) NOT NULL DEFAULT '',
+  phone VARCHAR(60) NOT NULL DEFAULT '',
+  email VARCHAR(160) NOT NULL DEFAULT '',
+  message TEXT,
+  ip VARCHAR(64) NOT NULL DEFAULT '' COMMENT '客户端IP',
+  page_url VARCHAR(500) NOT NULL DEFAULT '' COMMENT '提交来源页面链接',
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS complaints (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  site_id INT NOT NULL DEFAULT 0,
+  type VARCHAR(100) NOT NULL DEFAULT '' COMMENT '问题类型（与内容描述分离）',
+  content TEXT NOT NULL,
+  contact VARCHAR(200) NOT NULL DEFAULT '',
+  ip VARCHAR(64) NOT NULL DEFAULT '' COMMENT '客户端IP',
+  page_url VARCHAR(500) NOT NULL DEFAULT '' COMMENT '提交来源页面链接',
+  status TINYINT NOT NULL DEFAULT 0 COMMENT '0=未处理 1=已处理',
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS material_groups (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(120) NOT NULL DEFAULT '',
+  sort_order INT NOT NULL DEFAULT 0,
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS materials (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  group_id INT NOT NULL DEFAULT 0,
+  name VARCHAR(200) NOT NULL DEFAULT '',
+  url VARCHAR(1000) NOT NULL DEFAULT '',
+  source VARCHAR(20) NOT NULL DEFAULT 'cms' COMMENT 'cms=后台创建 plugin=插件同步 api=API上传',
+  size INT UNSIGNED NOT NULL DEFAULT 0 COMMENT '字节，容量统计用（图床合并后新增）',
+  mime VARCHAR(64) NOT NULL DEFAULT '',
+  ext VARCHAR(10) NOT NULL DEFAULT '',
+  original_name VARCHAR(255) NOT NULL DEFAULT '',
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  KEY idx_group (group_id),
+  KEY idx_url (url(191))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS crawler_logs (
+  id BIGINT AUTO_INCREMENT PRIMARY KEY,
+  kind VARCHAR(10) NOT NULL DEFAULT 'search' COMMENT 'search=搜索引擎 ai=AI来源',
+  engine VARCHAR(60) NOT NULL DEFAULT '' COMMENT '显示名，如 百度 / 豆包·字节AI',
+  key_name VARCHAR(40) NOT NULL DEFAULT '' COMMENT '内部标识 baidu/doubao...',
+  site_id INT NOT NULL DEFAULT 0,
+  ip VARCHAR(64) NOT NULL DEFAULT '',
+  ua VARCHAR(500) NOT NULL DEFAULT '',
+  referer VARCHAR(500) NOT NULL DEFAULT '',
+  url VARCHAR(500) NOT NULL DEFAULT '',
+  device VARCHAR(20) NOT NULL DEFAULT '' COMMENT '电脑/手机/平板',
+  os VARCHAR(30) NOT NULL DEFAULT '',
+  browser VARCHAR(40) NOT NULL DEFAULT '',
+  ref_host VARCHAR(120) NOT NULL DEFAULT '' COMMENT '来源标识：直接访问/百度/微信…',
+  created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  KEY idx_kind_time (kind, created_at),
+  KEY idx_engine (engine),
+  KEY idx_site (site_id)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

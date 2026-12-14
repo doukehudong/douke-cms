@@ -1,0 +1,128 @@
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# ===== 2026-12-09 抗抓取加固：前置到 Web 服务器层，请求在进 PHP / 连数据库之前就被 403 =====
+# ⓪ 攻击 IP 封禁：改用主机面板「安全防护 → IP 黑名单」处理（.htaccess 的 IP 条件
+#    被面板转 nginx 规则时会丢失条件，导致全站 403，切勿在此写 IP 封禁规则）。
+# ① 海外 AI 爬虫（与 lib.php 的 dkBlockAiBots、robots.php 的 Disallow 名单保持一致）
+RewriteCond %{HTTP_USER_AGENT} (amazonbot|gptbot|oai-searchbot|chatgpt-user|claudebot|claude-web|anthropic-ai|perplexitybot|perplexity-user|ccbot|meta-externalagent|facebookbot|youbot|cohere-ai|diffbot|imagesiftbot|applebot-extended|google-extended) [NC]
+RewriteRule ^ - [F,L]
+# ② 通用脚本 / 采集器 / 无头浏览器。api.php、mcp.php、admin.php 等自家通道放行，
+#    避免插件、MCP 推文、后台探活被误杀；Python-urllib 也放行（部署脚本探活使用）。
+RewriteCond %{REQUEST_URI} !^/(api\.php|mcp\.php|admin\.php|huashu\.php|install\.php|update\.php|en/api\.php) [NC]
+RewriteCond %{HTTP_USER_AGENT} (curl|wget|python-requests|scrapy|httpx|aiohttp|okhttp|go-http-client|httpclient|java/|node-fetch|axios|headlesschrome|phantomjs|puppeteer|playwright|selenium|semrush|ahrefs|mj12bot|dotbot|petalbot|dataforseo|winhttp|powershell) [NC]
+RewriteRule ^ - [F,L]
+
+    # ---- a1 dyqr tool: bare folder -> its own entry (external 302, internal pass is unreliable here) ----
+    RewriteRule ^dyqr/?$ /dyqr/index.php [R=302,L]
+    RewriteRule ^dyqr/h/?$ /dyqr/h/index.html [R=302,L]
+    # ---- CMS stand-alone landing page /cms/ -> its own index.html (must precede category slug rule) ----
+    RewriteRule ^cms/?$ /cms/index.html [R=302,L]
+    # ---- AI自媒体工作台通用版 /aizimeiti/ -> its own index.html ----
+    RewriteRule ^aizimeiti/?$ /aizimeiti/index.html [R=302,L]
+
+# ---- v5.28.77 安全加固：**必须排在业务规则之前**（否则会被 ^([A-Za-z0-9_-]+)/?$ 当栏目先吃掉）----
+# ① 敏感文件禁止外部访问：config.php（含数据库口令与对接密钥）、install.lock
+#    注：install.php 不在此列——全新部署必须能访问安装向导；装完 install.php 自身
+#    检测到 install.lock 会返回 403（见 install.php 顶部），无需外层 [F] 拦截。
+#    PHP 内部 include 不受影响，只是浏览器不能再直接下载 config.php
+RewriteRule ^(config\.php|install\.lock)$ - [F,L]
+# ② 备份/日志类文件禁止下载（*.bak / *.old / *.sql / *.log / *.ini）
+RewriteRule \.(bak|old|sql|log|ini)$ - [F,L]
+# ③ 运行目录禁止外部访问（api.php 是 PHP 内部读取日志，不受此规则影响）
+RewriteRule ^runtime/ - [F,L]
+# ④ 上传目录禁止执行 PHP 类文件：图片/素材照常访问，只拦 .php/.phtml/.phar 等
+RewriteRule ^uploads/.*\.(php|php[0-9]|phtml|pht|phar|cgi|pl|py)$ - [F,L]
+
+# ---- 英文版：/en/ 路径前缀（v2026.09.30 多语言）----
+# 必须排在中文规则之前：否则 /en 会被 ^([A-Za-z0-9_-]+)/?$ 当成「栏目 slug」命中。
+# 规则含义：剥掉 en/ 后按中文规则分发，并附加 lang=en（站内链接也统一输出 /en/ 前缀）。
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^en/?$ index.php?p=home&lang=en [L,QSA]
+RewriteRule ^en/api\.php/(.*)$ api.php?path=/$1&lang=en [L,QSA]
+RewriteRule ^en/sitemap\.xml$ sitemap.php?lang=en [L,QSA]
+RewriteRule ^en/llms\.txt$ llms.php?lang=en [L,QSA]
+RewriteRule ^en/robots\.txt$ robots.php?lang=en [L,QSA]
+RewriteRule ^en/a/([0-9]+)\.html$ index.php?p=article&id=$1&lang=en [L,QSA]
+RewriteRule ^en/c/([^/]+)/?$ index.php?p=category&slug=$1&lang=en [L,QSA]
+RewriteRule ^en/s/([^/]+)/?$ index.php?p=site&slug=$1&lang=en [L,QSA]
+RewriteRule ^en/p/([A-Za-z0-9_\-]+)\.html$ index.php?p=page&slug=$1&lang=en [L,QSA]
+RewriteRule ^en/search/?$ index.php?p=search&lang=en [L,QSA]
+# 分站英文版：/en/{分站slug}/…
+RewriteRule ^en/([A-Za-z0-9_\-]+)/sitemap\.xml$ sitemap.php?site=$1&lang=en [L,QSA]
+RewriteRule ^en/([A-Za-z0-9_\-]+)/llms\.txt$ llms.php?site=$1&lang=en [L,QSA]
+RewriteRule ^en/([A-Za-z0-9_\-]+)/robots\.txt$ robots.php?site=$1&lang=en [L,QSA]
+RewriteRule ^en/([A-Za-z0-9_\-]+)/p/([A-Za-z0-9_\-]+)\.html$ index.php?p=page&site=$1&slug=$2&lang=en [L,QSA]
+RewriteRule ^en/([A-Za-z0-9_\-]+)/([A-Za-z0-9_\-]+)/([0-9]+)\.html$ index.php?p=article&site=$1&id=$3&lang=en [L,QSA]
+RewriteRule ^en/([A-Za-z0-9_\-]+)/([A-Za-z0-9_\-]+)/?$ index.php?p=category&site=$1&slug=$2&lang=en [L,QSA]
+RewriteRule ^en/([A-Za-z0-9_\-]+)/([0-9]+)\.html$ index.php?p=article&id=$2&lang=en [L,QSA]
+RewriteRule ^en/([A-Za-z0-9_\-]+)/?$ index.php?p=category&slug=$1&lang=en [L,QSA]
+
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+# 兼容 PATH_INFO 形式调用 API：/api.php/sites → /api.php?path=/sites
+# （nginx 主机不支持 PATH_INFO，需要在面板伪静态里加等价规则，见文档）
+RewriteRule ^api\.php/(.*)$ api.php?path=/$1 [L,QSA]
+RewriteRule ^a/([0-9]+)\.html$ index.php?p=article&id=$1 [L,QSA]
+RewriteRule ^c/([^/]+)/?$ index.php?p=category&slug=$1 [L,QSA]
+RewriteRule ^s/([^/]+)/?$ index.php?p=site&slug=$1 [L,QSA]
+# v2026.11.06 站内搜索：/search/?s=关键词（专属路径；根路径 ^$ 重写不透传 query，/​?p=search 在本主机取不到 s）
+RewriteRule ^search/?$ index.php?p=search [L,QSA]
+# 单页新地址：/p/{路径名}.html（如 /p/about.html）
+RewriteRule ^p/([A-Za-z0-9_\-]+)\.html$ index.php?p=page&slug=$1 [L,QSA]
+RewriteRule ^llms\.txt$ llms.php [L]
+# 2026-12-10：sitemap.xml 已落盘为真实静态文件，存在时直接由 Web 服务器吐出，不进 PHP。
+# 仅当静态文件被 cms_home_cache_clear() 删除（发布/更新后）才回落到 sitemap.php 重建。
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^sitemap\.xml$ sitemap.php [L,QSA]
+RewriteRule ^sitemap\.html$ sitemap.php?mode=html [L,QSA]
+RewriteRule ^robots\.txt$ robots.php [L]
+# ---- 分站独立路径（未绑定域名时，每站有独立 URL，利于分别收录）----
+# 分站 sitemap / llms / robots：/{分站slug}/sitemap.xml 等
+RewriteRule ^([A-Za-z0-9_\-]+)/sitemap\.xml$ sitemap.php?site=$1 [L,QSA]
+RewriteRule ^([A-Za-z0-9_\-]+)/llms\.txt$ llms.php?site=$1 [L,QSA]
+RewriteRule ^([A-Za-z0-9_\-]+)/robots\.txt$ robots.php?site=$1 [L,QSA]
+# 分站文章：/{分站slug}/{栏目slug}/{文章ID}.html
+RewriteRule ^([A-Za-z0-9_\-]+)/([A-Za-z0-9_\-]+)/([0-9]+)\.html$ index.php?p=article&site=$1&id=$3 [L,QSA]
+# 分站栏目：/{分站slug}/{栏目slug}
+RewriteRule ^([A-Za-z0-9_\-]+)/([A-Za-z0-9_\-]+)/?$ index.php?p=category&site=$1&slug=$2 [L,QSA]
+# 分站单页：/{分站slug}/p/{路径名}.html
+RewriteRule ^([A-Za-z0-9_\-]+)/p/([A-Za-z0-9_\-]+)\.html$ index.php?p=page&site=$1&slug=$2 [L,QSA]
+# 文章新地址：/{栏目slug}/{文章ID}.html（如 /news/3.html）
+RewriteRule ^([A-Za-z0-9_\-]+)/([0-9]+)\.html$ index.php?p=article&id=$2 [L,QSA]
+# 导航栏目新地址：/{slug}（如 /news）；旧 /c/slug 仍兼容；分站首页 /{分站slug} 走同一入口自动识别
+RewriteRule ^([A-Za-z0-9_\-]+)/?$ index.php?p=category&slug=$1 [L,QSA]
+# 首页规则必须带 QSA：否则 /?lang=en 这类 query 在重写时被丢弃，前台语言切换在首页永远不生效
+RewriteRule ^$ index.php?p=home [L,QSA]
+</IfModule>
+
+# v5.28.77：安全响应头（仅在 mod_headers 可用时生效，模块不存在也不会报错）
+# nosniff 可阻止浏览器把上传的图片/文本当成可执行内容嗅探执行（配合上传加固）
+<IfModule mod_headers.c>
+Header set X-Content-Type-Options "nosniff"
+</IfModule>
+
+# ===== 2026-12-09 抗抓取加固：限流交给云 WAF / CDN（见交付说明）=====
+# 这里不写 mod_evasive / mod_limitipconn 指令：不同面板的 AllowOverride 与模块版本差异大，
+# 在 .htaccess 里误配会直接整站 500。UA 前置拦截已在本文件顶部实现，频率限流在云端做。
+
+# 静态资源长缓存（只针对 css/js/图片/字体，不缓存任何 HTML，避免首页/文章更新被旧页面卡住）
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css "access plus 7 days"
+    ExpiresByType application/javascript "access plus 7 days"
+    ExpiresByType text/javascript "access plus 7 days"
+    ExpiresByType image/jpeg "access plus 30 days"
+    ExpiresByType image/png "access plus 30 days"
+    ExpiresByType image/gif "access plus 30 days"
+    ExpiresByType image/webp "access plus 30 days"
+    ExpiresByType image/svg+xml "access plus 30 days"
+    ExpiresByType image/x-icon "access plus 30 days"
+    ExpiresByType font/woff2 "access plus 30 days"
+</IfModule>
+<IfModule mod_headers.c>
+    <FilesMatch "\.(css|js|png|jpe?g|gif|webp|svg|ico|woff2?|ttf)$">
+        Header set Cache-Control "public, max-age=604800"
+    </FilesMatch>
+</IfModule>

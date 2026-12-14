@@ -1,0 +1,440 @@
+/* 兜客AI CMS · 前台站点样式 */
+*{box-sizing:border-box}
+:root{--pri:#1d4ed8;--pri2:#3b82f6;--ink:#0f172a;--muted:#64748b;--line:#e7eaf3;--bg:#f6f8fc;--card:#fff;--radius:12px;--accent:#f59e0b}
+html,body{margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.75;-webkit-font-smoothing:antialiased}
+a{color:var(--pri);text-decoration:none}
+a:hover{opacity:.85}
+img{max-width:100%}
+.dk-wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+
+/* ---------- 顶部悬浮条 ---------- */
+.dk-header{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+/* v2026.11.06 站内搜索：横幅副标题下方居中、窄宽度（max-width 420px），不通栏 */
+.dk-search-form{display:flex;align-items:center;gap:8px;width:100%;max-width:420px;margin:16px auto 0;text-align:left}
+.dk-search-form input[type=search]{flex:1;min-width:0;border:1px solid rgba(255,255,255,.5);border-radius:999px;padding:9px 18px;font-size:14px;font-family:inherit;outline:none;background:rgba(255,255,255,.95);color:var(--ink);-webkit-appearance:none;appearance:none;line-height:1.5}
+.dk-search-form input[type=search]:focus{background:#fff;border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.25)}
+.dk-search-form button{flex:0 0 auto;border:none;border-radius:999px;padding:9px 22px;background:linear-gradient(135deg,#f59e0b,#fb923c);color:#3a2400;font-weight:800;font-size:14px;cursor:pointer;font-family:inherit;line-height:1.5}
+.dk-banner .dk-search-form{margin-top:18px}
+/* 无横幅页面的兜底窄条（同样居中收窄） */
+.dk-searchbar{background:#fff;border-bottom:1px solid var(--line);padding:10px 18px}
+.dk-searchbar .dk-search-form{margin:0 auto}
+.dk-searchbar .dk-search-form input[type=search]{border-color:#cbd5e1;background:#f8fafc}
+.dk-searchbar .dk-search-form input[type=search]:focus{background:#fff;border-color:var(--pri2);box-shadow:none}
+.dk-searchbar .dk-search-form button{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff}
+/* 首页「最新文章 / 站内文章」的查看更多入口 */
+.dk-news-more{text-align:center;margin:16px 0 0;padding-top:14px;border-top:1px dashed var(--line)}
+.dk-news-more a{display:inline-block;padding:8px 26px;border:1px solid #c7d2fe;border-radius:999px;color:var(--pri);background:#fff;font-weight:800;font-size:14px}
+.dk-news-more a:hover{background:#eff6ff;opacity:1}
+.dk-header .inner{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.dk-brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;color:var(--ink)}
+.dk-brand .logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;display:grid;place-items:center;font-weight:900}
+/* 品牌名旁的地区站名（如「东城站」）：用强调色与品牌名明显区分，中间以 · 隔开 */
+.dk-brand .dk-region{color:var(--accent);font-weight:900;font-size:16.5px;letter-spacing:.3px}
+.dk-brand .dk-region:before{content:"·";color:var(--muted);font-weight:700;margin:0 7px}
+/* 询盘弹窗：站点名旁的服务地区标注 */
+.dk-inq-co .dk-inq-area{color:var(--accent);font-weight:800;font-size:14px}
+.dk-nav{display:flex;gap:22px;font-size:14.5px;font-weight:600;color:#475569;flex-wrap:wrap}
+.dk-nav a{color:#475569}
+.dk-nav a:hover{color:var(--pri)}
+.dk-tel{display:inline-flex;align-items:center;gap:7px;background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;padding:8px 16px;border-radius:999px;font-weight:800;font-size:14.5px;white-space:nowrap}
+
+/* ---------- 横幅 ---------- */
+.dk-banner{background:radial-gradient(900px 420px at 78% -12%,rgba(59,130,246,.35),transparent),linear-gradient(150deg,#0b1a3a,#12305f 60%,#0e2247);color:#fff;text-align:center;padding:44px 0}
+.dk-banner h1{margin:0 0 10px;font-size:30px;font-weight:900;letter-spacing:-.5px}
+.dk-banner p{margin:0;color:#c7d6f5;font-size:15px}
+/* 横幅图（幻灯片） */
+.dk-banner-img{position:relative;overflow:hidden}
+.dk-banner-img .dk-slides{position:absolute;inset:0}
+.dk-banner-img .dk-slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transition:opacity .9s ease}
+.dk-banner-img .dk-slide.on{opacity:1}
+.dk-banner-img .dk-mask{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,18,44,.62),rgba(8,18,44,.42));z-index:1}
+.dk-banner-img .dk-wrap{position:relative;z-index:2}
+
+/* ---------- 布局 ---------- */
+.dk-main{padding:26px 0 40px}
+.dk-layout{display:grid;grid-template-columns:1fr 320px;gap:22px;align-items:start}
+.dk-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px;margin-bottom:18px;box-shadow:0 1px 3px rgba(15,23,42,.04)}
+.dk-card h2,.dk-card h3{margin:0 0 14px;font-size:18px;font-weight:800}
+.dk-list{list-style:none;margin:0;padding:0}
+.dk-list li{padding:11px 0;border-bottom:1px dashed var(--line);font-size:15px}
+.dk-list li:last-child{border-bottom:none}
+.dk-list li .date{color:var(--muted);font-size:12.5px;margin-left:8px}
+.dk-muted{color:var(--muted);font-size:13.5px}
+
+/* ---------- 文章 ---------- */
+.dk-article h1{font-size:27px;line-height:1.35;margin:0 0 10px;font-weight:900}
+.dk-meta{color:var(--muted);font-size:13.5px;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.dk-meta span{margin-right:20px;display:inline-block}
+.dk-content{font-size:16px;line-height:1.9}
+.dk-content h2{font-size:20px;margin:26px 0 12px;font-weight:800;color:#0f172a;padding:2px 0 2px 12px;border-left:4px solid #2563eb;line-height:1.5}
+.dk-content h3{font-size:17px;margin:20px 0 10px;font-weight:800;color:#1e293b;background:#f1f5f9;border-radius:6px;padding:7px 12px}
+.dk-content strong{font-weight:800;color:#0f172a}
+.dk-content ul{margin:12px 0;padding-left:24px}
+.dk-content li{margin:6px 0;line-height:1.8}
+.dk-content li::marker{color:#2563eb}
+.dk-content img{border-radius:10px;margin:10px 0}
+.dk-content p{margin:12px 0}
+.dk-prevnext{display:flex;justify-content:space-between;gap:14px;margin-top:22px}
+.dk-prevnext a{flex:1;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;font-size:14px;color:#334155;font-weight:600}
+.dk-prevnext a:hover{border-color:var(--pri);color:var(--pri)}
+.dk-prevnext a.empty{visibility:hidden}
+.dk-siteinfo{margin-top:18px}
+.dk-siteinfo table{width:100%;border-collapse:collapse;font-size:14px}
+.dk-siteinfo td{padding:8px 10px;border-bottom:1px solid var(--line)}
+.dk-siteinfo td:first-child{color:var(--muted);width:110px}
+.dk-kv{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:#334155}
+.dk-kv b{color:var(--ink)}
+
+/* ---------- 列表（摘要/日期）---------- */
+.dk-list-art li{padding:14px 0}
+.dk-li-sum{color:var(--muted);font-size:13.5px;margin-top:4px;line-height:1.7}
+/* ---------- v2026.09.22 文章列表多样式（后台「系统参数 → 列表显示样式」）---------- */
+/* 纯文字标题 */
+.dk-ls-text li{padding:10px 0}
+/* 左/右缩略图 + 标题 */
+.dk-li-media{display:flex;gap:14px;align-items:flex-start}
+.dk-li-media .thumb{flex:0 0 auto;width:150px;height:100px;border-radius:10px;overflow:hidden;background:#f1f5f9;display:flex;align-items:center;justify-content:center;color:#94a3b8;font-size:12.5px}
+.dk-li-media .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.dk-li-media .tx{flex:1;min-width:0}
+.dk-li-media.reverse .thumb{order:2}
+.dk-li-media.reverse .tx{order:1}
+.dk-list-art .tt{color:inherit}
+.dk-li-media .tx .tt,.dk-li-stack .tx .tt{font-weight:600}
+.dk-li-media .tx .date,.dk-li-stack .tx .date{display:inline-block;margin:6px 0 0;color:var(--muted);font-size:12.5px}
+/* 上图下标题（卡片式） */
+.dk-li-stack{padding:16px 0}
+.dk-li-stack .thumb{display:block;height:180px;border-radius:10px;overflow:hidden;background:#f1f5f9;margin-bottom:10px;display:flex;align-items:center;justify-content:center;color:#94a3b8;font-size:12.5px}
+.dk-li-stack .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.dk-li-stack .tx .tt{font-size:16px}
+/* 左日期右标题 / 左标题右日期 */
+.dk-li-row{display:flex;align-items:baseline;gap:12px}
+.dk-li-row .date{flex:0 0 auto;margin:0;color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dk-li-row .tt{flex:1;min-width:0;font-weight:500}
+/* 移动端适配：缩略图收窄、行样式保持 */
+/* 多列排列（后台「排列方式」：两列/三列） */
+.dk-cols-2,.dk-cols-3{display:grid;gap:2px 32px;align-items:start}
+.dk-cols-2{grid-template-columns:repeat(2,1fr)}
+.dk-cols-3{grid-template-columns:repeat(3,1fr)}
+.dk-cols-2 .dk-li-stack .thumb,.dk-cols-3 .dk-li-stack .thumb{height:130px}
+@media (max-width:900px){
+  .dk-cols-3{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:640px){
+  .dk-cols-2,.dk-cols-3{grid-template-columns:1fr}
+  .dk-li-media .thumb{width:110px;height:76px}
+  .dk-li-stack .thumb{height:140px}
+}
+
+/* ---------- 产品墙 ---------- */
+.dk-prods{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+.dk-prod{display:block;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;transition:.18s}
+.dk-prod:hover{border-color:var(--pri);box-shadow:0 10px 26px rgba(29,78,216,.12);opacity:1}
+/* v2026.09.19：卡片图等比自适应（contain）——客户上传的图多为非正方形，
+   原来 cover 会裁掉内容、看起来被放大；改为完整显示 + 留白 + 浅边框，不变形不裁切 */
+.dk-prod .ph{aspect-ratio:1/1;height:auto;background:#fff;border-bottom:1px solid var(--line);display:grid;place-items:center;overflow:hidden;padding:10px}
+.dk-prod .ph img{width:100%;height:100%;object-fit:contain;display:block}
+.dk-prod .ph .noimg{color:#94a3b8;font-size:13px}
+.dk-prod .pb{padding:12px 14px 16px}
+.dk-prod .pb h3{margin:0 0 8px;font-size:15.5px;font-weight:800;color:var(--ink);line-height:1.5}
+.dk-prod .pr{color:#e11d48;font-weight:900;font-size:17px;margin-bottom:6px}
+.dk-prod .pr .u{font-size:12.5px;color:var(--muted);font-weight:600;margin-left:2px}
+.dk-prod .dk-muted{margin:0}
+
+/* ---------- 产品详情 ---------- */
+.dk-prod-detail{display:grid;grid-template-columns:minmax(280px,420px) 1fr;gap:26px}
+/* 防止内容过宽撑破栅格（长图/大图时不溢出） */
+.dk-gallery,.dk-pinfo,.dk-col-main{min-width:0}
+.dk-gallery .gd-main{width:100%;aspect-ratio:1/1;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;display:grid;place-items:center;padding:12px}
+.dk-gallery .gd-main img{width:100%;height:100%;object-fit:contain;display:block}
+.dk-gallery .noimg{color:#94a3b8;font-size:13px}
+.dk-gallery .gd-thumbs{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.dk-gallery .gd-thumbs img{width:62px;height:62px;object-fit:contain;background:#fff;border-radius:8px;border:2px solid var(--line);cursor:pointer;padding:3px}
+.dk-gallery .gd-thumbs img.on{border-color:var(--pri)}
+.dk-pinfo h1{margin:0 0 12px;font-size:24px;font-weight:900;line-height:1.4}
+.dk-pinfo .dk-price{color:#e11d48;font-size:28px;font-weight:900;margin-bottom:10px}
+.dk-pinfo .dk-price .u{font-size:14px;color:var(--muted);font-weight:600;margin-left:3px}
+.dk-specs{width:100%;border-collapse:collapse;font-size:14px;margin:12px 0}
+.dk-specs td{padding:9px 10px;border-bottom:1px solid var(--line)}
+.dk-specs td:first-child{color:var(--muted);width:120px;background:#f8fafc}
+/* v2026.09.19：产品详情 CTA 两个按钮同宽、上下排列、加大点击区（原来「立即咨询」窄、「电话咨询」宽，看着不协调） */
+.dk-cta{display:flex;flex-direction:column;gap:10px;margin-top:18px;max-width:340px}
+.dk-cta .dk-btn{width:100%;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;padding:13px 20px;font-size:15.5px;border-radius:10px}
+.dk-list-prod li a{display:flex;align-items:center;gap:10px}
+.dk-list-prod li img{width:48px;height:48px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:8px;flex:none;padding:2px}
+.dk-list-prod li em{color:#e11d48;font-style:normal;font-weight:800;margin-left:auto}
+
+/* ---------- 问答（手风琴）---------- */
+.dk-faqs{display:flex;flex-direction:column;gap:10px}
+.dk-faq-item{border:1px solid var(--line);border-radius:10px;padding:0 16px;background:#fff}
+.dk-faq-item[open]{border-color:#c7d2fe;background:#fbfcff}
+.dk-faq-item summary{cursor:pointer;font-weight:800;font-size:15.5px;padding:14px 0;list-style:none;position:relative;padding-right:26px}
+.dk-faq-item summary::-webkit-details-marker{display:none}
+.dk-faq-item summary:after{content:"＋";position:absolute;right:0;top:13px;color:var(--pri);font-weight:900}
+.dk-faq-item[open] summary:after{content:"－"}
+.dk-faq-item .dk-a{padding:0 0 12px;font-size:15px;line-height:1.9;color:#334155;border-top:1px dashed var(--line);padding-top:12px}
+.dk-faq-item .dk-a-more{padding:0 0 12px;font-size:13.5px}
+.dk-faq-one .dk-a-label{color:var(--pri);font-weight:900;font-size:16px;margin-bottom:6px}
+.dk-faq-cta{margin-top:20px;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--muted);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.dk-faq-cta .dk-btn{padding:8px 18px}
+
+/* ---------- 单页 ---------- */
+.dk-page h1{margin-bottom:16px}
+
+/* ---------- 友链 / 声明 / 页脚 ---------- */
+.dk-friends{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 22px}
+.dk-friends .t{font-weight:800;margin-bottom:12px;font-size:15px}
+.dk-friends .links{display:flex;flex-wrap:wrap;gap:10px 20px}
+/* 友链自动滚动（链接多时）：固定高度内无缝向上滚动，悬停暂停 */
+.dk-friends .dk-fl-scroll{height:145px;overflow:hidden;position:relative}
+.dk-fl-track{display:flex;flex-direction:column;animation:dkFlUp 60s linear infinite;will-change:transform}
+.dk-fl-track:hover{animation-play-state:paused}
+.dk-fl-track>.links{padding-bottom:10px}
+@keyframes dkFlUp{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+.dk-friends .links a{color:#475569;font-size:14px}
+.dk-friends .links a:hover{color:var(--pri)}
+.dk-disclaimer{margin-top:20px;font-size:12.5px;color:var(--muted);line-height:1.9;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:16px 20px}
+.dk-disclaimer .report{color:var(--ink);font-weight:700;text-decoration:underline;cursor:pointer}
+.dk-footer{margin-top:26px;background:#0b1a3a;color:#93a5c9;text-align:center;padding:26px 18px;font-size:13.5px}
+.dk-footer a{color:#93a5c9}
+.dk-footer .seo{margin-top:8px}
+.dk-footer .seo a{color:#93a5c9;margin:0 8px}
+
+/* ---------- 询盘浮窗 ---------- */
+.dk-inq{position:fixed;right:22px;bottom:22px;width:330px;z-index:80;font-size:14px}
+.dk-inq-head{background:#111827;color:#fff;border-radius:12px 12px 0 0;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;font-weight:800;cursor:pointer}
+.dk-inq-head .min{background:rgba(255,255,255,.15);border:none;color:#fff;width:24px;height:24px;border-radius:6px;cursor:pointer;font-size:16px;line-height:1}
+.dk-inq-body{background:#fff;border:1px solid var(--line);border-top:none;border-radius:0 0 12px 12px;padding:16px;box-shadow:0 18px 40px rgba(15,23,42,.22);position:relative}
+/* 弹窗内错误横条（非阻塞，不挡住填写） */
+.dk-errbar{background:#fef2f2;color:#b91c1c;border:1px solid #fecaca;border-radius:9px;padding:9px 12px;font-size:13px;font-weight:700;margin-bottom:10px}
+/* 弹窗内成功面板（停留更久，提交完就在眼前） */
+.dk-modal-box{position:relative}
+.dk-res{position:absolute;left:0;right:0;top:0;bottom:0;background:rgba(255,255,255,.97);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:18px;border-radius:12px;z-index:6}
+.dk-res .dk-res-ic{width:54px;height:54px;border-radius:50%;background:#16a34a;color:#fff;font-size:28px;font-weight:900;display:grid;place-items:center;box-shadow:0 10px 24px rgba(22,163,74,.35)}
+.dk-res .dk-res-t{font-size:15px;font-weight:800;color:#0f172a;line-height:1.7}
+.dk-res .dk-res-btn{background:#f1f5f9;border:1px solid #e2e8f0;border-radius:9px;padding:8px 24px;font-size:13.5px;font-weight:700;color:#475569;cursor:pointer;font-family:inherit}
+.dk-res .dk-res-btn:hover{background:#e2e8f0}
+.dk-inq.collapsed .dk-inq-body{display:none}
+.dk-inq.collapsed .dk-inq-head{border-radius:12px}
+.dk-inq-co{font-weight:900;font-size:16px;margin-bottom:6px}
+.dk-inq-on{color:#16a34a;font-size:12.5px;display:flex;align-items:center;gap:6px;margin-bottom:12px}
+.dk-inq-on i{width:7px;height:7px;border-radius:50%;background:#22c55e;display:inline-block}
+.dk-inq-row{display:flex;gap:8px;margin-bottom:6px;font-size:13.5px}
+.dk-inq-row b{color:#334155;min-width:56px}
+.dk-inq-row span{color:#ef4444;font-weight:800}
+.dk-inq-tip{font-size:13px;color:var(--muted);margin:10px 0}
+.dk-inq input,.dk-inq textarea{width:100%;padding:9px 11px;border:1px solid #cbd5e1;border-radius:9px;font-size:13.5px;margin-bottom:9px;font-family:inherit}
+.dk-inq .submit{width:100%;background:#ef4444;color:#fff;border:none;border-radius:9px;padding:11px;font-weight:800;font-size:15px;cursor:pointer}
+.dk-inq .submit:hover{opacity:.92}
+
+/* ---------- 顶部悬浮提示 ---------- */
+.dk-toast{position:fixed;top:26px;left:50%;transform:translate(-50%,-18px);z-index:300;display:flex;align-items:center;gap:9px;background:#fff;border:1px solid #bbf7d0;box-shadow:0 14px 34px rgba(15,23,42,.2);border-radius:12px;padding:12px 20px;font-size:14px;font-weight:700;color:#0f172a;opacity:0;transition:all .28s ease;max-width:calc(100vw - 32px)}
+.dk-toast.on{opacity:1;transform:translate(-50%,0)}
+.dk-toast .ic{width:22px;height:22px;border-radius:50%;background:#16a34a;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:13px;flex:none}
+.dk-toast.err{border-color:#fecaca}
+.dk-toast.err .ic{background:#ef4444}
+
+/* ---------- 弹窗 ---------- */
+.dk-modal{position:fixed;inset:0;background:rgba(15,23,42,.5);z-index:100;display:none;align-items:center;justify-content:center;padding:20px}
+.dk-modal.on{display:flex}
+.dk-modal-box{background:#fff;border-radius:14px;max-width:820px;width:100%;max-height:86vh;overflow:auto;padding:24px 28px}
+.dk-modal-box h3{margin:0 0 14px;font-size:18px;display:flex;justify-content:space-between;align-items:center}
+.dk-modal-box .x{background:none;border:none;font-size:20px;cursor:pointer;color:#94a3b8}
+.dk-modal-box label{display:block;font-size:13.5px;font-weight:600;color:#334155;margin:10px 0 6px}
+.dk-modal-box input[type=text],.dk-modal-box textarea{width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius:9px;font-size:14px;font-family:inherit}
+
+/* ---------- v2026.09.29 多语言切换按钮（default 模板头部导航右侧） ---------- */
+.dk-lang{display:inline-flex;align-items:center;margin-left:12px;padding:3px 12px;border:1px solid currentColor;border-radius:14px;color:inherit;opacity:.85;font-size:12px;text-decoration:none;transition:all .15s;white-space:nowrap}
+.dk-lang:hover{opacity:1;transform:translateY(-1px)}
+.dk-report-types{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:13.5px}
+.dk-report-types label{display:flex;align-items:center;gap:6px;font-weight:500;margin:0}
+.dk-btn{background:var(--pri);color:#fff;border:none;border-radius:9px;padding:10px 22px;font-weight:700;cursor:pointer;font-size:14px}
+.dk-btn.gray{background:#e2e8f0;color:#334155}
+.dk-fb-item{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:10px;font-size:13.5px}
+
+/* ---------- v2026.11.06 移动端底部固定条（首页 / 在线留言 / 电话咨询，仅 <640px 显示） ---------- */
+.dk-mbar{display:none}
+/* ---------- v2026.11.06 前台分页条（上一页 · 第 x/y 页 · 下一页） ---------- */
+.dk-pager{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);font-size:14px}
+.dk-pager .pk{display:inline-block;padding:8px 18px;border:1px solid var(--line);border-radius:999px;color:var(--pri);font-weight:700;background:#fff}
+.dk-pager a.pk:hover{border-color:var(--pri);opacity:1}
+.dk-pager .pk.dis{color:#cbd5e1}
+.dk-pager .pg{color:var(--muted);font-size:13.5px;font-variant-numeric:tabular-nums}
+/* ---------- v2026.11.06 右下角竖排悬浮图标组（移动端）：返回顶部 + 在线留言 ---------- */
+.dk-fabs{display:none;position:fixed;right:10px;bottom:calc(var(--mbar-h,51px) + 12px + var(--dk-fab-lift,0px));z-index:96;flex-direction:column;align-items:center;gap:10px;transition:bottom .22s ease}
+.dk-fabs button{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);cursor:pointer;box-shadow:0 6px 18px rgba(15,23,42,.18);padding:0;font-family:inherit;flex:0 0 auto}
+.dk-fabs .dk-top{display:none;position:static;background:#fff;color:var(--pri);font-size:17px;font-weight:900}
+.dk-fabs .dk-top.on{display:block}
+.dk-fabs .dk-inq-fab{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;font-size:19px;line-height:1}
+/* 询盘浮窗展开时隐藏整组图标，避免与浮窗重叠 */
+body.dk-inq-open .dk-fabs{display:none!important}
+
+/* ---------- 平板 / 窄屏（≤900px）---------- */
+@media (max-width:900px){
+  .dk-layout{grid-template-columns:1fr}
+  /* 顶部布局（用户 2026-11-06 选定）：第一行 logo 站点名 | 电话，第二行导航整齐一行（放不下可横滑） */
+  /* 左右保留与全站 .dk-wrap 一致的 14px 留白（此前写成 padding:9px 0 7px 把左右内边距覆盖成 0，导致 logo / 电话 / 导航全部贴边） */
+  .dk-header .inner{height:auto;padding:9px 14px 7px;flex-wrap:wrap;row-gap:7px;column-gap:8px}
+  .dk-brand{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dk-brand .dk-region:before{margin:0 4px}
+  .dk-tel{margin-left:auto;flex:0 0 auto}
+  .dk-lang{margin-left:0;flex:0 0 auto}
+  .dk-nav{order:3;flex:1 1 100%;justify-content:space-between;gap:6px;font-size:13.5px;flex-wrap:nowrap;white-space:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .dk-nav::-webkit-scrollbar{display:none}
+  .dk-nav a{flex:0 0 auto}
+  .dk-inq{right:12px;bottom:12px;width:min(330px,calc(100vw - 24px))}
+  .dk-banner{padding:30px 0}
+  .dk-banner h1{font-size:22px;padding:0 14px}
+  .dk-banner p{font-size:13.5px;padding:0 14px}
+  .dk-report-types{grid-template-columns:1fr}
+  .dk-main{padding:20px 0 32px}
+}
+
+/* ---------- 手机（≤640px）---------- */
+@media (max-width:640px){
+  .dk-wrap{padding:0 14px}
+  .dk-searchbar{padding:8px 14px}
+  .dk-search-form{max-width:100%;gap:6px;margin-top:14px}
+  .dk-search-form input[type=search]{padding:8px 14px;font-size:13.5px}
+  .dk-search-form button{padding:8px 16px;font-size:13.5px}
+  /* 移动端文章描述只显示 1 行，避免大段文字让列表比例失调 */
+  .dk-li-sum{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;white-space:normal}
+  .dk-main{padding:16px 0 28px}
+  /* 顶部：第一行 logo 站名（左）| 电话（右，填满空白），第二行导航整齐一行 */
+  .dk-brand{font-size:16px}
+  .dk-brand .logo{width:30px;height:30px;font-size:15px}
+  .dk-tel{padding:6px 12px;font-size:12.5px;gap:5px}
+  .dk-lang{padding:2px 8px;font-size:11px}
+  .dk-nav{font-size:13px;gap:4px}
+
+  /* 横幅 */
+  .dk-banner{padding:24px 0}
+  .dk-banner h1{font-size:20px;letter-spacing:0}
+  .dk-banner p{font-size:13px}
+
+  /* 卡片 / 文章 */
+  .dk-card{padding:16px 14px;margin-bottom:14px}
+  .dk-card h2,.dk-card h3{font-size:16.5px;margin-bottom:12px}
+  .dk-article h1{font-size:21px;line-height:1.4}
+  .dk-content{font-size:15.5px;overflow-wrap:break-word;word-break:break-word}
+  .dk-content h2{font-size:18.5px}
+  .dk-content h3{font-size:16.5px}
+  .dk-content img{border-radius:8px}
+  .dk-meta span{margin-right:14px}
+  /* 正文与参数表：窄屏整块可横向滑动，不撑破布局 */
+  .dk-content table,.dk-siteinfo table,.dk-specs{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+  .dk-siteinfo td,.dk-specs td{padding:7px 8px;font-size:13px}
+  .dk-prevnext{flex-direction:column}
+  .dk-prevnext a.empty{display:none}
+  .dk-prevnext a + a{margin-left:0}
+
+  /* 产品墙两列（参考同行）、产品详情单列 */
+  .dk-prods{grid-template-columns:repeat(2,1fr);gap:10px}
+  .dk-prod .ph{padding:6px}
+  .dk-prod .pb{padding:10px 10px 12px}
+  .dk-prod .pb h3{font-size:13.5px}
+  .dk-prod .pr{font-size:15px}
+  .dk-prod-detail{grid-template-columns:1fr;gap:14px}
+  .dk-cta{max-width:none}
+  .dk-list-prod li img{width:42px;height:42px}
+
+  /* 友链 / 页脚 */
+  .dk-friends{padding:14px;margin-top:16px}
+  .dk-friends .links{gap:8px 14px}
+  .dk-friends .links a{font-size:13px}
+  .dk-footer{padding:20px 14px;font-size:12.5px}
+  .dk-footer .seo a{margin:0 6px}
+
+  /* 弹窗 / 询盘浮窗：折叠态完全隐藏（只留右下角圆形留言图标），点图标才展开 */
+  .dk-modal{padding:10px}
+  .dk-modal-box{padding:18px 16px;max-height:88vh}
+  .dk-inq{left:10px;right:10px;width:auto}
+  .dk-inq.collapsed{display:none}
+  .dk-inq:not(.collapsed){bottom:calc(var(--mbar-h,51px) + 12px);z-index:97}
+  .dk-inq-body{max-height:56vh;overflow:auto;-webkit-overflow-scrolling:touch}
+
+  /* 底部固定条：首页 / 电话咨询（参考同行站效果） */
+  .dk-mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:95;background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 18px rgba(15,23,42,.08);padding-bottom:env(safe-area-inset-bottom)}
+  .dk-mbar a{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;height:50px;font-size:13.5px;font-weight:800;color:#334155}
+  .dk-mbar a .i{font-size:17px;line-height:1;font-style:normal}
+  .dk-mbar a.msg{color:var(--pri)}
+  .dk-mbar a.tel{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;font-size:14.5px}
+  /* 右下角竖排图标组（返回顶部 + 在线留言）移动端显示；
+     声明条进入视口时由 lib.php 写 --dk-fab-lift 把整组图标平滑上移，不留白也不遮字 */
+  .dk-fabs{display:flex}
+  /* 内容声明：移动端由 lib.php 改为文档流（页面末尾），全文展示不滚动，右侧留 64px 避开图标；
+     这里不再给它任何悬浮偏移（--dbar-h 移动端归零） */
+  .dk-dbar.dk-dbar .txt{max-height:none;overflow:visible}
+  .dk-inq.dk-inq{bottom:calc(var(--mbar-h,51px) + 12px + var(--dbar-h,0px))!important}
+}
+
+
+
+/* ===== v2026.11.23 首页 9 板块（成品官网）===== */
+.dk-main-home{padding:0 0 0}
+.dk-home{width:100%}
+.dk-home .dk-wrap{max-width:1180px;margin:0 auto;padding:0 18px}
+.dk-home .dk-wrap-narrow{max-width:860px}
+.dk-sec{padding:58px 0}
+.dk-sec-alt{background:#f6f9ff}
+.dk-sec-t{font-size:29px;font-weight:900;color:var(--ink);text-align:center;margin:0 0 8px;letter-spacing:-.5px}
+.dk-sec-sub{text-align:center;color:var(--muted);font-size:15px;margin:0 0 34px}
+/* ②核心服务 */
+.dk-svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.dk-svc{background:var(--card,#fff);border:1px solid var(--line);border-radius:14px;padding:26px 24px;transition:transform .2s,box-shadow .2s}
+.dk-svc:hover{transform:translateY(-4px);box-shadow:0 12px 30px rgba(15,23,42,.09)}
+.dk-svc .ic{width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;display:grid;place-items:center;font-size:26px;font-weight:900;margin-bottom:16px}
+.dk-svc h3{font-size:18px;font-weight:800;margin:0 0 8px;color:var(--ink)}
+.dk-svc p{font-size:14px;color:var(--muted);line-height:1.8;margin:0}
+/* ③数据实力 */
+.dk-stats{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;padding:42px 0}
+.dk-stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;text-align:center}
+.dk-stat .n{font-size:38px;font-weight:900;line-height:1.1}
+.dk-stat .l{font-size:14px;opacity:.9;margin-top:8px}
+/* ④最新资讯 */
+.dk-news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.dk-ncard{background:var(--card,#fff);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:block;color:var(--ink);transition:transform .2s,box-shadow .2s}
+.dk-ncard:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(15,23,42,.09);opacity:1}
+.dk-ncard .thumb{height:160px;background:#eef2f8;overflow:hidden}
+.dk-ncard .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.dk-ncard .noimg{display:grid;place-items:center;height:100%;color:#94a3b8;font-size:13px}
+.dk-ncard .tx{padding:14px 16px}
+.dk-ncard .tx h3{font-size:15.5px;font-weight:800;margin:0 0 8px;line-height:1.5;color:var(--ink)}
+.dk-ncard .tx .d{font-size:12.5px;color:var(--muted)}
+/* ⑤产品案例 */
+.dk-prod-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.dk-pcard{background:var(--card,#fff);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:block;color:var(--ink);transition:transform .2s,box-shadow .2s}
+.dk-pcard:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(15,23,42,.09);opacity:1}
+.dk-pcard .thumb{height:180px;background:#eef2f8;overflow:hidden}
+.dk-pcard .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.dk-pcard .noimg{display:grid;place-items:center;height:100%;color:#94a3b8;font-size:13px}
+.dk-pcard h3{font-size:16px;font-weight:800;margin:14px 16px 6px;color:var(--ink)}
+.dk-pcard p{font-size:13.5px;color:var(--muted);margin:0 16px 16px;line-height:1.7}
+/* ⑥地区分站 */
+.dk-site-groups{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.dk-site-group{background:var(--card,#fff);border:1px solid var(--line);border-radius:12px;padding:20px 22px}
+.dk-site-group h3{font-size:16px;font-weight:800;margin:0 0 14px;color:var(--pri);border-left:4px solid var(--pri);padding-left:10px}
+.dk-chips{display:flex;flex-wrap:wrap;gap:8px}
+.dk-chips a{display:inline-block;padding:5px 12px;background:#f1f5f9;border:1px solid var(--line);border-radius:999px;font-size:13px;color:#475569}
+.dk-chips a:hover{background:var(--pri);color:#fff;border-color:var(--pri);opacity:1}
+/* ⑦FAQ 已在通用样式定义 .dk-faq-item */
+/* ⑧关于我们 / 联系我们 */
+.dk-about-p{font-size:15.5px;line-height:2;color:#475569;margin:0 0 14px}
+.dk-contact-box{margin-top:30px;background:var(--card,#fff);border:1px solid var(--line);border-radius:14px;padding:26px 28px}
+.dk-contact-box h3{font-size:20px;font-weight:900;margin:0 0 14px;color:var(--ink)}
+.dk-contact-box p{font-size:14.5px;color:#475569;margin:6px 0}
+.dk-contact-box .dk-btn-primary{display:inline-block;background:var(--pri);color:#fff;border:none;border-radius:9px;padding:11px 24px;font-weight:800;text-decoration:none;margin-top:10px}
+.dk-contact-box .dk-btn-primary:hover{opacity:.9}
+@media (max-width:900px){
+  .dk-sec{padding:40px 0}
+  .dk-svc-grid,.dk-news-grid,.dk-prod-grid{grid-template-columns:repeat(2,1fr)}
+  .dk-stat-grid{grid-template-columns:repeat(2,1fr);gap:22px 12px}
+  .dk-site-groups{grid-template-columns:1fr}
+  .dk-sec-t{font-size:23px}
+}
+@media (max-width:600px){
+  .dk-svc-grid,.dk-news-grid,.dk-prod-grid{grid-template-columns:1fr}
+}
+
+/* v2026.11.19：正文图片宽度上限统一 1200px（覆盖历史文章内联的 720px），高度仍按比例自适应 */
+.richContent img{max-width:min(1200px,100%)!important;height:auto!important}

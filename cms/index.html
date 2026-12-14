@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>兜客CMS · 城市分站站群系统 · 一次维护，千站同步</title>
+<meta name="description" content="兜客CMS 是面向搜索引擎与 AI 问答平台的 GEO/SEO 城市站群系统：批量铺设城市分站，让「城市+业务」长尾词被收录、被豆包等 AI 引用；内置话术库、素材图库、询盘推送、多语言、AI 写文入库。无需授权码，免费使用，虚拟主机即可部署。">
+<meta name="keywords" content="兜客CMS,GEO优化,城市分站,站群系统,AI问答优化,SEO,豆包收录,泛域名,多语言,话术库">
+<link rel="icon" href="https://22044679.s21i.faiusr.com/5/ABUIABAFGAAgpZ_G0wYohZD0nwQwIDgg.ico" type="image/x-icon">
+<script src="/dkauth.js"></script>
+<style>
+:root{--indigo:#4f46e5;--violet:#7c3aed;--amber:#f59e0b;--amber2:#fb923c;--ink:#0f172a;--muted:#64748b;--line:#e7eaf3;--bg:#fff;--bg-soft:#f7f8fc;--shadow:0 10px 30px rgba(30,41,80,.10);--shadow-lg:0 24px 60px rgba(79,70,229,.18);--radius:18px}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.7;-webkit-font-smoothing:antialiased}a{text-decoration:none;color:inherit}
+.wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 28px;border-radius:999px;font-weight:700;font-size:15px;transition:.25s;cursor:pointer;border:none}
+.btn-primary{background:linear-gradient(135deg,var(--amber),var(--amber2));color:#3a2400;box-shadow:0 10px 24px rgba(245,158,11,.35)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 32px rgba(245,158,11,.45)}
+.btn-ghost{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.4)}
+.btn-ghost:hover{background:rgba(255,255,255,.24)}
+.btn-line{background:#fff;color:var(--indigo);border:1px solid var(--line)}
+.btn-line:hover{box-shadow:var(--shadow);transform:translateY(-2px)}
+nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(10px);background:rgba(255,255,255,.92);border-bottom:1px solid var(--line)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:64px;gap:14px}
+.brand{font-weight:800;font-size:16px;line-height:1;white-space:nowrap;display:flex;align-items:center;gap:8px}
+.logo{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--indigo),var(--violet));color:#fff;font-weight:900;font-size:16px}
+.badge{font-size:11px;font-weight:700;color:var(--indigo);background:#eef0ff;padding:3px 10px;border-radius:999px}
+.nav-links{display:flex;align-items:center;gap:18px;font-size:13.5px;color:var(--muted);font-weight:600;white-space:nowrap}
+.nav-links a:hover{color:var(--indigo)}
+.nav-auth{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.btn.nav-reg,.btn.nav-login{font-size:13px;line-height:1.5;padding:7px 18px;font-weight:700;border-radius:999px;white-space:nowrap;min-height:34px}
+.btn.nav-reg{color:#fff;background:linear-gradient(135deg,var(--indigo),var(--violet))}
+.btn.nav-login{color:var(--indigo);background:#fff;border:1px solid #c7d2fe}
+/* Hero */
+.hero{position:relative;overflow:hidden;background:radial-gradient(900px 460px at 80% -10%,rgba(124,58,237,.34),transparent),linear-gradient(160deg,#0b1020,#141a35 60%,#1b1240);color:#fff}
+.hero-inner{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding:76px 0 84px}
+.pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.18);padding:6px 14px;border-radius:999px;font-size:13px;color:#cbd5ff;margin-bottom:20px}
+.hero h1{font-size:44px;line-height:1.2;font-weight:900;letter-spacing:-.5px}
+.hero h1 .grad{background:linear-gradient(120deg,#a5b4fc,#f0abfc,#fcd34d);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{margin-top:18px;font-size:17px;color:#e2e8ff;font-weight:600;max-width:560px}
+.hero p.sub{margin-top:12px;font-size:15px;color:#b9c0e0;max-width:540px;line-height:1.8}
+.hero-cta{margin-top:30px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.hero-cta .mini{font-size:12.5px;color:#9aa3c7}
+.proof{margin-top:36px;display:flex;gap:34px;flex-wrap:wrap;padding-top:22px;border-top:1px solid rgba(255,255,255,.14)}
+.proof b{display:block;font-size:26px;font-weight:900;color:#fff}.proof span{font-size:12.5px;color:#9aa3c7}
+/* Hero 视觉：浏览器窗口 mock */
+.browser{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:14px;box-shadow:var(--shadow-lg);transform:rotate(1deg)}
+.bbar{display:flex;gap:6px;margin-bottom:12px}.bbar i{width:11px;height:11px;border-radius:50%;background:#475089;display:block}
+.bbody{background:#fff;border-radius:12px;overflow:hidden;color:#0f172a;font-size:12.5px}
+.bhead{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:#f7f8fc;font-weight:700}
+.bhead em{font-style:normal;font-size:10px;background:#eef0ff;color:var(--indigo);padding:2px 8px;border-radius:999px}
+.brow{display:flex;align-items:center;justify-content:space-between;padding:9px 14px;border-bottom:1px solid #f1f5f9}
+.brow:last-child{border-bottom:none}.brow .g{color:#16a34a;font-weight:700;font-size:11px}.brow .y{color:#d97706;font-weight:700;font-size:11px}
+/* sections */
+section{padding:70px 0}
+.sec-head{text-align:center;max-width:780px;margin:0 auto 44px}
+.sec-head .kicker{color:var(--indigo);font-weight:800;font-size:14px;letter-spacing:.5px}
+.sec-head h2{font-size:33px;font-weight:900;margin-top:10px;letter-spacing:-.5px;line-height:1.3}
+.sec-head p{margin-top:12px;color:var(--muted);font-size:16px}
+.soft{background:var(--bg-soft)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.card{background:var(--card,#fff);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);transition:.25s}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.ic{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,#eef2ff,#f5f0ff);margin-bottom:14px}
+.ic svg{width:25px;height:25px;stroke:var(--indigo);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.card h3{font-size:17px;font-weight:800;margin-bottom:8px}.card p{color:var(--muted);font-size:14px}
+/* pain */
+.pain-card{border-color:#fecaca;background:#fff;padding:24px;border-radius:16px;border:1px solid #fecaca}
+.pain-card .num{font-size:22px;margin-bottom:8px}
+.pain-card h4{font-size:16px;font-weight:800;margin-bottom:6px;color:#991b1b}
+.pain-card p{color:#7f1d1d;font-size:13.5px;opacity:.85}
+.fix-row{text-align:center;margin-top:30px;font-size:17px;color:var(--muted)}
+.fix-row b{color:var(--indigo)}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:s}
+.step{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px 22px 22px;box-shadow:var(--shadow)}
+.step::before{counter-increment:s;content:counter(s);position:absolute;top:-16px;left:22px;width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,var(--amber),var(--amber2));color:#3a2400;font-weight:900;display:grid;place-items:center;box-shadow:0 8px 18px rgba(245,158,11,.35)}
+.step h4{margin-top:12px;font-size:17px;font-weight:800}.step p{color:var(--muted);font-size:14px;margin-top:8px}
+/* compare */
+.compare{max-width:860px;margin:0 auto;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow);background:#fff}
+.compare .ch{display:grid;grid-template-columns:1fr 1fr;background:#0f172a;color:#fff;font-weight:800}
+.compare .ch div{padding:14px 20px;font-size:15px}.compare .ch div:last-child{background:linear-gradient(135deg,var(--indigo),var(--violet))}
+.compare .cr{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+.compare .cr div{padding:14px 20px;font-size:14px}.compare .cr div:first-child{color:var(--muted);border-right:1px solid var(--line);background:#fafbfc}.compare .cr div:last-child{color:#0f172a;font-weight:600}
+.compare .cr div:last-child::before{content:"✓ ";color:#16a34a;font-weight:900}
+/* scenarios */
+.scene{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px}
+.scene .si{font-size:26px;flex:0 0 auto}.scene h4{font-size:16px;font-weight:800}.scene p{color:var(--muted);font-size:13.5px;margin-top:4px}
+/* quote */
+.quote{max-width:820px;margin:0 auto;background:linear-gradient(135deg,#eef2ff,#faf0ff);border:1px solid #e0e7ff;border-radius:20px;padding:34px 38px;text-align:center}
+.quote .qt{font-size:20px;font-weight:800;line-height:1.6;color:#1e293b}.quote .qa{margin-top:14px;color:var(--muted);font-size:14px}
+/* download */
+.dl{background:radial-gradient(900px 400px at 70% 0%,rgba(124,58,237,.18),transparent),linear-gradient(160deg,#0e1430,#1a1340)}
+.dl-card{max-width:880px;margin:0 auto;background:#fff;border-radius:24px;padding:44px;box-shadow:var(--shadow-lg);text-align:center}
+.dl-card h2{font-size:30px;font-weight:900}.dl-card p.lead{color:var(--muted);margin-top:10px;font-size:15px}
+.dl-btns{margin-top:26px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.gate-tip{margin:16px auto 0;font-size:13.5px;color:#b45309;background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px 14px;line-height:1.7;max-width:640px}
+.note{margin-top:24px;font-size:13.5px;color:var(--muted);background:var(--bg-soft);border:1px solid var(--line);border-radius:14px;padding:16px;text-align:left;line-height:1.9}
+.note b{color:var(--ink)}.note code{background:#eef0ff;color:var(--indigo);padding:2px 7px;border-radius:6px;font-size:12.5px}
+/* faq */
+.faq{max-width:840px;margin:0 auto}.qa{border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:14px;background:#fff}
+.qa h4{font-size:16px;font-weight:800;display:flex;gap:10px;align-items:center}.qa h4 .q{color:var(--indigo)}.qa p{color:var(--muted);font-size:14.5px;margin-top:8px}
+footer{padding:38px 0;background:#0b1020;color:#9aa3c7;text-align:center;font-size:14px}
+footer .brand{justify-content:center;color:#fff;margin-bottom:10px}
+footer a{color:#9aa3c7;text-decoration:none}
+@media(max-width:1000px){.nav-links{gap:10px;font-size:12.5px}}
+@media(max-width:880px){.nav-links{display:none}.hero-inner{grid-template-columns:1fr;padding:52px 0 60px}.hero h1{font-size:34px}.browser{margin-top:8px;transform:none}.grid,.grid2,.steps{grid-template-columns:1fr}.sec-head h2{font-size:26px}.compare .ch,.compare .cr{grid-template-columns:1fr}.compare .ch div:last-child{padding-top:6px}.compare .cr div:first-child{border-right:none;border-bottom:1px solid var(--line)}.dl-card{padding:28px 20px}.dl-card h2{font-size:23px}.dl-btns{flex-direction:column}.dl-btns .btn{width:100%}}
+</style>
+</head>
+<body>
+<nav><div class="wrap nav-inner">
+  <div class="brand"><a href="/"><span class="logo">兜</span> 兜客AI·自动化内容运营平台</a><span class="badge">城市分站</span></div>
+  <div class="nav-links">
+    <a href="#pain">痛点</a><a href="#benefit">核心优势</a><a href="#scene">适用场景</a><a href="#flow">使用流程</a><a href="#faq">常见问题</a><a href="/cms/jiaocheng.html">部署教程</a><a href="/news">新闻资讯</a>
+  </div>
+  <div class="nav-auth">
+    <a data-auth="guest" data-auth-reg href="https://www.vdouk.cn/reg.html" class="btn nav-reg">注册</a>
+    <a data-auth="guest" data-auth-login href="https://www.vdouk.cn/reg.html" class="btn nav-login">登录</a>
+    <a data-auth="user" href="https://ai.vdouk.cn/member.html" class="btn nav-login" style="display:none">会员中心</a>
+  </div>
+</div></nav>
+
+<header class="hero"><div class="wrap hero-inner">
+  <div>
+    <span class="pill">🔍 搜索引擎 + AI 问答双入口 · GEO / SEO 城市站群系统</span>
+    <h1>让客户搜得到、问得到，<br><span class="grad">把你的城市业务推到面前</span></h1>
+    <p class="lead">面向百度/谷歌等搜索引擎与豆包、DeepSeek 等 AI 问答平台优化，批量铺设「城市+业务」地域分站，让客户在搜索结果和 AI 回答里都能找到你。内置 llms.txt、TDK、Sitemap、爬虫日志整套 GEO/SEO 能力。</p>
+    <p class="sub">内容一次维护、千站同步只是基础能力；询盘推送、话术库、素材图库、多语言、AI 自动写文入库一应俱全。无需授权码，安装即可免费使用。</p>
+    <div class="hero-cta">
+      <a href="#download" class="btn btn-primary">⬇ 免费下载安装包</a>
+      <a href="#flow" class="btn btn-ghost">看看怎么用</a>
+      <span class="mini">注册登录后即可下载 · 免费使用</span>
+    </div>
+    <div class="proof">
+      <div><b>3397</b><span>个城市分站可同时接入</span></div>
+      <div><b>1 次</b><span>主站维护，全站自动同步</span></div>
+      <div><b>0 授权</b><span>免费使用，无需授权码</span></div>
+    </div>
+  </div>
+  <div class="browser">
+    <div class="bbar"><i></i><i></i><i></i></div>
+    <div class="bbody">
+      <div class="bhead"><span>公司官网 · 内容管理</span><em>主站内容</em></div>
+      <div class="brow"><span>📝 服务介绍 · 已更新</span><span class="g">同步至 3397 站</span></div>
+      <div class="brow"><span>🖼 案例配图 · 已更新</span><span class="g">同步至 3397 站</span></div>
+      <div class="brow"><span>📍 武汉站 {{city}} → 武汉</span><span class="g">自动替换</span></div>
+      <div class="brow"><span>📍 宜昌站 {{city}} → 宜昌</span><span class="g">自动替换</span></div>
+      <div class="brow"><span>📩 新询盘 · 来自武汉站</span><span class="y">已推送企微</span></div>
+    </div>
+  </div>
+</div></header>
+
+<section id="pain"><div class="wrap">
+  <div class="sec-head"><div class="kicker">PAIN POINTS</div><h2>客户在搜索和 AI 里，为什么找不到你</h2><p>流量入口正在从「搜索后翻链接」变成「直接问 AI」。这些问题，兜客CMS 一套系统解决。</p></div>
+  <div class="grid">
+    <div class="pain-card"><div class="num">🕳</div><h4>城市站建了，却没收录</h4><p>页面千篇一律被判重复，地区词排名上不去，钱花了却没流量进来。</p></div>
+    <div class="pain-card"><div class="num">🤖</div><h4>AI 问答里，「AI 失语」</h4><p>客户问豆包/DeepSeek「本地哪家靠谱」，答案里没有你——权威信息零散、内容结构化不足，AI 抓不到也引不动。</p></div>
+    <div class="pain-card"><div class="num">📥</div><h4>询盘来了，没人及时接</h4><p>表单散落在各个站点，没人盯着就石沉大海，客户一转身就找了别家。</p></div>
+    <div class="pain-card"><div class="num">🧩</div><h4>多语言 / 多域名搞不定</h4><p>想做英文站、想给每个城市独立域名，开发排期一拖就是几个月。</p></div>
+    <div class="pain-card"><div class="num">😩</div><h4>一个内容，复制几千遍</h4><p>同一篇服务介绍要发到每个城市站，改一个字就得逐个改——这只是基础痛点，真正难的是前面的收录与引用。</p></div>
+    <div class="pain-card"><div class="num">💸</div><h4>授权费年年交，越用越贵</h4><p>站群系统还要按站点、按年收费，规模一大成本失控。</p></div>
+  </div>
+  <p class="fix-row">上面这些，<b>兜客CMS 一套系统全解决</b> ↓</p>
+</div></section>
+
+<section id="benefit" class="soft"><div class="wrap">
+  <div class="sec-head"><div class="kicker">WHY DOUKE CMS</div><h2>为 GEO / SEO 而生的城市站群系统</h2><p>不只是把内容复制一千遍——从「被搜到」到「被 AI 引用」，整套能力开箱即用。</p></div>
+  <div class="grid">
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18"/></svg></div><h3>SEO + GEO 双引擎优化</h3><p>全站/分站/单篇 TDK、智能变量标签、关键词池、Sitemap/robots 自动生成、页面缓存，并原生支持 <b>llms.txt</b> 适配 AI 检索——搜索引擎争取「被搜到」，AI 问答争取「被引用」。</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 1 7 7c0 5-7 13-7 13S5 14 5 9a7 7 0 0 1 7-7z"/><circle cx="12" cy="9" r="2.5"/></svg></div><h3>地域长尾词规模化覆盖</h3><p>省→市→区县三级结构，批量生成「城市+产品/服务」差异化页面，标题与内容自动区分，覆盖单一官网够不到的本地搜索与 AI 问答需求。</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h6"/></svg></div><h3>写一次，全站同步</h3><p>主站改一次，所有城市分站自动更新，地区变量自动替换成当地名称——把重复的活交给系统，这是站群的基础能力。</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18"/></svg></div><h3>询盘 / 投诉实时推送</h3><p>客户在任意分站留资或投诉，实时推送到企业微信 / 飞书 / 钉钉，第一时间响应，商机不漏接。</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div><h3>内置话术库 / 素材图库</h3><p>后台自带话术库（文本/图片/视频，免登录独立链接可配到企微侧边栏）与素材图库；AI 推文缺图时自动按段落插图。</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M13 2L4.5 13H11l-1 9 8.5-11H12z"/></svg></div><h3>AI 自动写文入库</h3><p>内置 MCP 与 API，AI 写的文章自动入库、自动配图，几千个站的内容规模化生产不再靠堆人；也可独立使用不依赖插件。</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h6"/></svg></div><h3>中英双语，出海无忧</h3><p>内置 /en/ 多语言路由与 hreflang 标记，中文站、英文站一键切换，海外客户也能找到你。</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></div><h3>泛域名 / 路径双模式</h3><p>每城独立网址、独立标题，独立内容随时可拆；泛域名或路径模式一键切换，灵活度与统一性兼得。</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg></div><h3>爬虫日志 / 访问统计</h3><p>搜索引擎与 AI 爬虫来访、真实访问记录一目了然，哪个城市可查、哪个区县效果好，数据看得见、可优化。</p></div>
+  </div>
+</div></section>
+
+<section id="scene"><div class="wrap">
+  <div class="sec-head"><div class="kicker">WHO IS IT FOR</div><h2>谁在用兜客CMS</h2><p>只要你需要在多个城市复制同一套业务，就用得上。</p></div>
+  <div class="grid2">
+    <div class="scene"><div class="si">🏢</div><div><h4>服务全国的企业</h4><p>装修、搬家、培训、维修、代办……按城市建站，抢本地搜索流量。</p></div></div>
+    <div class="scene"><div class="si">🔗</div><div><h4>连锁 / 加盟品牌</h4><p>总部统一内容，各门店独立页面，品牌口径一致又各有个性。</p></div></div>
+    <div class="scene"><div class="si">🛒</div><div><h4>本地生活 / 分类信息平台</h4><p>一个后台管 thousands 个城市频道，内容、栏目、SEO 全自动。</p></div></div>
+    <div class="scene"><div class="si">📈</div><div><h4>做 GEO / SEO 获客的团队</h4><p>地区词批量铺开，配合 AI 写文与 llms.txt，抢占 AI 搜索时代的入口。</p></div></div>
+  </div>
+</div></section>
+
+<section id="flow" class="soft"><div class="wrap">
+  <div class="sec-head"><div class="kicker">HOW IT WORKS</div><h2>三步搭起你的城市站群</h2><p>纯 PHP + MySQL，虚拟主机就能跑，不用专门养一个开发团队。</p></div>
+  <div class="steps">
+    <div class="step"><h4>1 分钟安装</h4><p>解压上传到站点根目录，访问 install.php，填数据库，点「开始安装」即可。</p></div>
+    <div class="step"><h4>建主站 + 城市站</h4><p>在主站写好内容，批量添加城市分站，设置继承关系，地区变量自动替换。</p></div>
+    <div class="step"><h4>坐着等询盘</h4><p>内容自动同步、页面自动收录，客户留资自动推送到你的机器人。</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sec-head"><div class="kicker">COMPARISON</div><h2>传统做法 vs 用兜客CMS</h2></div>
+  <div class="compare">
+    <div class="ch"><div>传统建城市站</div><div>用兜客CMS</div></div>
+    <div class="cr"><div>每站单独做页面、单独发内容</div><div>主站写一次，全站自动同步</div></div>
+    <div class="cr"><div>改一个字要改几十上百遍</div><div>改一处，所有分站立即更新</div></div>
+    <div class="cr"><div>页面雷同，搜索引擎不收录</div><div>地区变量 + 独立标题，利于收录</div></div>
+    <div class="cr"><div>表单分散，容易漏客户</div><div>询盘统一推送到机器人</div></div>
+    <div class="cr"><div>按站点 / 按年交授权费</div><div>无需授权码，一次部署，免费使用</div></div>
+  </div>
+</div></section>
+
+<section class="soft"><div class="wrap">
+  <div class="quote">
+    <div class="qt">「以前投竞价一停就没量，现在城市站铺开后，客户搜本地服务、问 AI 都能看到我们，<br>询盘自己就来了。」</div>
+    <div class="qa">—— 城市站群运营场景示意（真实效果以实际部署为准）</div>
+  </div>
+</div></section>
+
+<section id="download" class="dl"><div class="wrap"><div class="dl-card">
+  <h2>下载兜客CMS 安装包</h2>
+  <p class="lead">通用城市分站站群系统 · 免费使用、无需授权码 · 纯 PHP + MySQL · 虚拟主机即可部署</p>
+  <div class="dl-btns">
+    <a href="#" class="btn btn-primary js-cms-dl" data-dl-guard>⬇ 下载安装包 (.zip)</a>
+    <a href="/cms/jiaocheng.html" target="_blank" class="btn btn-line">查看部署教程 ↗</a>
+  </div>
+  <div id="cmsGateTip" class="gate-tip" style="display:none">🔒 需先注册 / 登录才能下载。点击右上角「注册」或「登录」，完成后即可免费下载兜客CMS 安装包。</div>
+  <div class="note">
+    <b>版本说明：</b>免费使用、无需授权码，含 GEO/SEO 优化（TDK / llms.txt / Sitemap / 爬虫日志）、城市站群继承、多语言、询盘投诉推送、话术库、素材图库、MCP/API 写文等全部能力。<br>
+    <b>部署方式：</b>解压上传至站点根目录，浏览器访问 <code>/install.php</code>，按向导填数据库即可完成安装。<br>
+    <b>运行环境：</b>PHP 7.4+ / MySQL 5.7+，开启 PDO 与 pdo_mysql；支持 Apache / Nginx（附伪静态规则）。
+  </div>
+</div></div></section>
+
+<section><div class="wrap"><div class="sec-head"><div class="kicker">FAQ</div><h2>常见问题</h2></div><div class="faq">
+  <div class="qa"><h4><span class="q">Q</span> 兜客CMS需要授权码吗？</h4><p>不需要。兜客CMS 免费使用、无需授权码，安装即用，全部功能开放使用。</p></div>
+  <div class="qa"><h4><span class="q">Q</span> 主站内容改了，城市分站会自动更新吗？</h4><p>会。子站前台按继承链实时回退读取主站内容，主站改一次所有继承站立即同步；地区变量按访问分站自动替换。</p></div>
+  <div class="qa"><h4><span class="q">Q</span> 能让某个城市分站显示自己的内容吗？</h4><p>可以。在站点管理里把该站的「继承」关掉（设为本站独立内容），继承链在这一层截断，该站内容独立维护。</p></div>
+  <div class="qa"><h4><span class="q">Q</span> 泛域名和路径模式怎么切换？</h4><p>后台「分站链接模式」一键选择。泛域名需将 <code>*.你的域名.com</code> 解析到主机；路径模式无需额外解析，直接用 <code>/城市slug/</code> 访问。</p></div>
+  <div class="qa"><h4><span class="q">Q</span> 和兜客AI 插件是什么关系？</h4><p>兜客AI 是浏览器插件，负责 AI 写作与多平台发布；兜客CMS 是网站站群系统，负责内容落站与城市分站。两者通过 API / MCP 对接，也可各自独立使用。</p></div>
+</div></div></section>
+
+<footer><div class="wrap">
+  <div class="brand"><span class="logo">兜</span> 兜客CMS · 城市分站站群系统</div>
+  <div>GEO / SEO 城市站群 · 搜索与 AI 问答双入口 · 千站同步 · 询盘商机不漏接</div>
+  <div style="margin-top:12px"><a href="/">← 返回兜客AI 官网</a> ｜ <a href="/cms/jiaocheng.html">兜客CMS 部署教程</a></div>
+  <div style="margin-top:10px;color:#6b7396">© 2026 兜客AI · 兜客CMS 城市分站站群系统</div>
+</div></footer>
+
+<script>
+(function(){
+  var CMS_ZIP_URL = 'https://www.vdouk.cn/cms/xiazai/兜客CMS站群系统-v1.11.zip';
+  document.addEventListener('DOMContentLoaded', function(){
+    var logged = !!(window.DKAuth && DKAuth.isLoggedIn());
+    var tip = document.getElementById('cmsGateTip');
+    if (tip) tip.style.display = logged ? 'none' : 'block';
+    if (logged) {
+      var links = document.querySelectorAll('.js-cms-dl');
+      for (var i=0;i<links.length;i++) {
+        var u = links[i].getAttribute('data-url') || CMS_ZIP_URL;
+        links[i].setAttribute('href', u);
+      }
+    }
+  });
+})();
+</script>
+</body>
+</html>

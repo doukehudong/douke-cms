@@ -1,0 +1,25 @@
+/* GEO CMS 默认模板样式 */
+*{box-sizing:border-box}
+body{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#222;background:#fff;margin:0;line-height:1.7}
+.top{background:#222;color:#fff;padding:12px 18px;display:flex;align-items:center;justify-content:space-between}
+.top a{color:#fff;text-decoration:none;font-weight:600;font-size:16px}
+.top .geo{font-size:13px;opacity:.85}
+main{max-width:960px;margin:22px auto;padding:0 18px}
+h1{font-size:23px;margin:8px 0 14px}
+h2{font-size:17px;margin:14px 0 8px;color:#333}
+.section{margin:18px 0}
+.tree,.news ul,.subs ul{list-style:none;padding-left:0}
+.tree li,.news li,.subs li{padding:6px 0;border-bottom:1px dashed #eee}
+.tree a,.news a,.subs a{color:#234;text-decoration:none}
+.tree a:hover,.news a:hover,.subs a:hover{color:#d00}
+img{max-width:100%}
+.summary{color:#555;background:#f7f7f7;padding:10px 12px;border-radius:6px}
+.content{padding:8px 0}
+.compliance{max-width:960px;margin:18px auto;padding:0 18px;display:flex;gap:16px;flex-wrap:wrap}
+.compliance details{flex:1;min-width:260px;border:1px solid #eee;border-radius:8px;padding:10px 14px;background:#fafafa}
+.compliance summary{cursor:pointer;font-weight:600}
+.compliance input,.compliance textarea{width:100%;margin:5px 0;padding:7px;border:1px solid #ddd;border-radius:6px}
+.compliance button{background:#d00;color:#fff;border:0;padding:7px 16px;border-radius:6px;cursor:pointer}
+.compliance .tip{color:#1a9d54;font-size:13px;margin-left:8px}
+footer{max-width:960px;margin:30px auto;padding:18px;color:#888;font-size:13px;text-align:center;border-top:1px solid #eee}
+footer a{color:#d00;text-decoration:none}

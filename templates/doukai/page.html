@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- DK_TDK -->
+
+<link rel="stylesheet" href="/assets/doukai.css?v=20261203d">
+
+<!-- 兜客AI 官网统一登录态 + 下载门禁（首页/教程/会员中心共用） -->
+<script src="/dkauth.js?v=20261209b"></script>
+<!-- 兜客AI·邀请归因：邀请码现为注册手机号（兼容历史 DK-XXXXXX），写 dk_ref cookie 并直达邀请注册页 -->
+<script>
+(function () {
+  try {
+    var m = location.search.match(/[?&]ref=(1[3-9]\d{9}|DK-[A-Z0-9]{6})/i);
+    if (m) {
+      var code = /^DK-/i.test(m[1]) ? m[1].toUpperCase() : m[1];
+      var d = new Date();
+      d.setTime(d.getTime() + 30 * 24 * 60 * 60 * 1000);
+      document.cookie = "dk_ref=" + code + "; expires=" + d.toUTCString() + "; path=/; domain=vdouk.cn; SameSite=Lax";
+      /* v5.39.44：好友扫码/点邀请链接 → 直接进邀请注册页，注册成功后才能下载插件 */
+      location.replace("https://ai.vdouk.cn/reg.html?ref=" + encodeURIComponent(code));
+    }
+  } catch (e) {}
+})();
+</script>
+</head>
+<body>
+<!-- ============ 导航 ============ -->
+<nav>
+  <div class="wrap nav-inner">
+    <div class="brand"><a href="/"><span class="logo">兜</span> <span class="brand-full">兜客AI·自动化内容运营平台</span><span class="brand-mini">兜客AI</span></a><span class="ver">v5.39.44</span></div>
+    <div class="nav-links">
+      <a href="#features">解决方案</a>
+      <a href="#platforms">平台价值</a>
+      <a href="#adv">客户收益</a>
+      <a href="/cms/index.html">城市分站</a>
+      <a href="#license">授权购买</a>
+      <a href="https://www.vdouk.cn/jiaocheng.html" target="_blank">使用教程</a>
+      <a href="#faq">常见问题</a>
+      <a href="/news">新闻资讯</a>
+    </div>
+    <div class="nav-auth" style="display:flex;align-items:center;gap:8px">
+      <a data-auth="guest" data-auth-reg href="https://ai.vdouk.cn/reg.html" class="btn nav-reg">注册</a>
+      <a data-auth="guest" data-auth-login href="https://ai.vdouk.cn/reg.html" class="btn nav-login">登录</a>
+      <a data-auth="user" href="https://ai.vdouk.cn/member.html" class="btn nav-login" style="display:none">会员中心</a>
+    </div>
+  </div>
+</nav>
+<!-- ============ Hero ============ -->
+<header class="hero">
+  <div class="wrap hero-inner">
+    <div>
+      <span class="pill">🚀 不只是一个写稿插件 · 从选题到分发的内容增长闭环 · 33 个平台自动触达</span>
+      <h1>内容做了没人看？<br><span class="grad">让每一篇都进入可被发现的渠道</span></h1>
+      <p class="lead">兜客AI 把「找方向 → 写内容 → 发多平台 → 看反馈」连成一条闭环：基于品牌资料与热点批量成稿，按平台适配写法，一次发到 33 个主流入口，让内容持续沉淀为搜索与 AI 问答里的品牌痕迹。</p>
+      <p class="sub">你得到的不只是省时间：内容产能稳定、渠道覆盖可控、品牌说法一致、发布结果可追踪。免配 API 与图床，7 天免费试用；买断版可升级自营、自接接口无限额度。</p>
+      <div class="hero-cta">
+        <a href="#download" class="btn btn-primary">⬇ 免费下载 · 先跑通一遍</a>
+        <a href="#pain" class="btn btn-ghost">看它能解决什么</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="mock">
+        <div class="mock-bar"><i></i><i></i><i></i></div>
+        <div class="mock-body">
+          <div class="m-row"><span>📊 定方向 · 关键词 / 热点 / 知识库</span><span class="dot"></span></div>
+          <div class="m-row"><span>✍️ 批量成稿 · 按平台调整写法与配图</span><span class="m-tag">运行中</span></div>
+          <div class="m-row m-grad"><span>🚀 一键分发 · 33 个平台错峰发布</span><span class="m-tag">已排队</span></div>
+          <div class="m-row"><span>🔍 看反馈 · 收录查询 / AI 可见度诊断</span><span class="m-tag">参考值</span></div>
+          <div class="m-row"><span>📈 再优化 · 发布记录变成下轮依据</span><span class="m-tag">可复盘</span></div>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>1 套闭环</b><span>从选题到复盘</span></div>
+        <div class="stat"><b>33 个入口</b><span>内容一次覆盖多渠道</span></div>
+        <div class="stat"><b>7 天</b><span>免费试用跑通流程</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+<!-- ============ 痛点共鸣：从效率问题升级为增长闭环问题 ============ -->
+<section id="pain" style="padding:54px 0;background:var(--bg-soft);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head" style="margin-bottom:30px">
+      <div class="kicker">THE REAL PROBLEM</div>
+      <h2 style="font-size:29px">真正卡住你的，不是「写得慢」</h2>
+      <p>内容发完就沉底、渠道分散不成矩阵、品牌说法每个平台一个版本——这才是大多数企业内容运营没有结果的原因。</p>
+    </div>
+    <div class="grid">
+      <div class="card" style="box-shadow:none;background:#fff"><div style="font-size:22px;margin-bottom:8px">🧩</div><h3 style="font-size:16px">写了，但没有积累</h3><p>内容散在文档和后台，发完就沉底。下次换关键词，又要从零开始想、从零开始写。</p></div>
+      <div class="card" style="box-shadow:none;background:#fff"><div style="font-size:22px;margin-bottom:8px">🌐</div><h3 style="font-size:16px">发得多，但不成矩阵</h3><p>账号分散在十几个平台，格式不一、口径不一。用户在不同地方看到的是不同版本的你。</p></div>
+      <div class="card" style="box-shadow:none;background:#fff"><div style="font-size:22px;margin-bottom:8px">🔎</div><h3 style="font-size:16px">做了，但不知道有没有用</h3><p>收录、AI 提及、发布结果都要人工翻。没有反馈，就不知道下一篇该写什么、该发到哪里。</p></div>
+    </div>
+    <p style="text-align:center;margin-top:26px;font-size:16px;color:var(--muted)">这些不是「少一个工具」的问题，而是<b style="color:var(--indigo)">少一条可持续的内容增长闭环</b> ↓</p>
+  </div>
+</section>
+<!-- ============ 客户拿到的结果 ============ -->
+<section class="result-sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">WHAT YOU GET</div>
+      <h2>用完之后，你拿到的不是插件，是这 5 个结果</h2>
+      <p>我们更愿意把话说清楚：兜客AI 帮你把内容运营从「干完一件活」变成「看得见、可复用、可持续」的过程。</p>
+    </div>
+    <div class="result-grid">
+      <div class="result-item"><div class="r-top"><span class="r-ic">📈</span><span class="r-n">01</span></div><h4>稳定的内容产能</h4><p>从「想到才写」变成按主题批量产出，账号不再断更，选题也不再靠临时拍脑袋。</p></div>
+      <div class="result-item"><div class="r-top"><span class="r-ic">🌐</span><span class="r-n">02</span></div><h4>可管理的渠道覆盖</h4><p>33 个入口统一排队、错峰发布、结果留痕；不用再靠人肉记账号、逐个后台粘贴。</p></div>
+      <div class="result-item"><div class="r-top"><span class="r-ic">🧠</span><span class="r-n">03</span></div><h4>更一致的品牌表达</h4><p>知识库统一产品口径，再按平台调整写法。同一个问题，在不同渠道讲的是同一套价值。</p></div>
+      <div class="result-item"><div class="r-top"><span class="r-ic">🔎</span><span class="r-n">04</span></div><h4>可被检索的品牌资产</h4><p>持续发布的结构化内容，增加被搜索引擎收录、被 AI 回答引用的机会，让内容不止「发过」。</p></div>
+      <div class="result-item"><div class="r-top"><span class="r-ic">📊</span><span class="r-n">05</span></div><h4>看得见的下一步</h4><p>发布记录、收录查询与 GEO 诊断（Beta，结果为参考值）汇成反馈，直接指导下一轮选题与分发。</p></div>
+    </div>
+  </div>
+</section>
+<!-- ============ 解决方案闭环 ============ -->
+<section id="features">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">SOLUTION LOOP</div>
+      <h2>不是一个功能按钮，而是一套内容增长闭环</h2>
+      <p>先用关键词、热点和知识库定方向，再按平台写对内容，自动分发到 33 个入口，最后用收录与 GEO 诊断回看表现，把结果变成下一轮优化依据。<b>GEO 诊断</b> 为实验功能（Beta），结果为参考值、不作为效果承诺。</p>
+    </div>
+    <div class="loop-strip">
+      <div class="loop-step"><i class="l-ic">🎯</i><span>01 / 定方向</span><b>先决定写什么</b><p>关键词 · 热点 · 知识库</p></div>
+      <div class="loop-step"><i class="l-ic">✍️</i><span>02 / 写对内容</span><b>按平台调整写法</b><p>结构 · 语气 · 配图</p></div>
+      <div class="loop-step"><i class="l-ic">🚀</i><span>03 / 发出去</span><b>33 个入口统一分发</b><p>错峰 · 免密 · 留痕</p></div>
+      <div class="loop-step"><i class="l-ic">📊</i><span>04 / 看反馈</span><b>用数据指导下一篇</b><p>收录 · 提及 · 发布记录</p></div>
+    </div>
+    <div class="grid">
+      <div style="grid-column:1/-1;display:flex;align-items:center;gap:10px;margin:22px 0 2px"><span style="font-size:17px">✍️</span><span style="font-size:16px;font-weight:700">定方向 · 关键词 / 热点 / 知识库</span><span style="font-size:11px;color:#94a3b8">先决定写什么、写给谁</span><span style="flex:1;height:1px;background:#e5e7eb"></span></div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/><path d="M7 7h7a3 3 0 0 1 0 6H7m0 0h8a3 3 0 0 1 0 6H7"/></svg></div>
+        <h3>三类写作任务</h3>
+        <p>新建写作任务分「新建文章写作任务 / 新建图文写作任务 / 新建视频写作任务」三类；对接主流大模型，按关键词与设定自动生成文章或视频作品，一键发布到对应平台。</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 7h18v12H3z"/><path d="M3 7l9 6 9-6"/></svg></div>
+        <h3>批量生成</h3>
+        <p>一次配置，多关键词批量产出，成稿效率成倍提升。</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="19" cy="18" r="2"/></svg></div>
+        <h3>自定义创作指令</h3>
+        <p>写作 / 标题指令自定义，配合占位符输出你想要的文风与结构。</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="19" cy="18" r="2"/></svg></div>
+        <h3>设计指令 / 文案指令</h3>
+        <p>新增设计指令、文案指令，与写作 / 标题指令并列，统一模板化管理。</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="9" r="2"/><path d="M21 15l-5-4-4 3-2-1.5L3 18"/></svg></div>
+        <h3>AI 图片生成</h3>
+        <p>位于「内容创作 → 创作工具合集 → 图片生成」：内置 AI 文生图，多比例、批量生成，结果自动存入图片生成记录。</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h9l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M14 3v5h5"/><path d="M8 13h8M8 17h5"/></svg></div>
+        <h3>AI 文案生成</h3>
+        <p>位于「内容创作 → 创作工具合集 → 文案生成」：独立文案工作台，套用指令一次产出多条营销文案，预览后存入记录。</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h7"/><circle cx="18" cy="17" r="3"/></svg></div>
+        <h3>占位符快捷插入</h3>
+        <p>新建写作/标题指令时，一键点击 {keyword}、{brand} 等占位符插入光标处，告别手敲出错。</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h9l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M14 3v5h5"/><path d="M8 13h8M8 17h5"/></svg></div>
+        <h3>知识库 · 精准写作</h3>
+        <p>把品牌资料、产品卖点、行业知识录入知识库，AI 智能写作时选定知识库即按你的专属资料生成，内容更贴合业务、更精准可信。</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/><path d="M8 11h6M11 8v6"/></svg></div>
+        <h3>AI 拓展关键词</h3>
+        <p>输入一个核心词，一键 AI 拓展几十上百个长尾关键词，可复制导出。</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h7"/><circle cx="18" cy="15" r="3"/></svg></div>
+        <h3>AI关键词组合工具</h3>
+        <p>五列自由输入、多种组合方式，一键生成海量长尾词并自动去重。</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M12 3v9l7-4"/></svg></div>
+        <h3>热点榜单</h3>
+        <p>「内容创作 → 创作工具合集 → 热点榜单」聚合抖音、头条、微博、B站、百度、知乎等平台实时热门话题（服务端缓存、按平台分栏），可一键收藏，或在创建写作任务时把热点词预填到关键词——蹭着热点写稿，更容易拿到流量。</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h9l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M14 3v5h5"/><path d="M8 13h8M8 17h5"/></svg></div>
+        <h3>公众号排版</h3>
+        <p>「内容创作 → 创作工具合集 → 公众号排版」把 Markdown 粘贴进来 → 选模板 → 一键复制到公众号编辑器。内置常用 / 精选 / 潮流 / 极简 / 杂志 / 单栏等多套主题，字号与背景色可调，右侧实时预览，排版美观不用再手工调格式。</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/><path d="M8 11h6M11 8v6"/></svg></div>
+        <h3>图片去水印</h3>
+        <p>「内容创作 → 创作工具合集 → 图片去水印」本地智能处理，不调用 AI、不花钱：用水印周边的渐变 / 纹理填充水印区域，其他像素一个都不动。支持多张批量处理、框选定位与一键下载。</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M4 12h16M12 4v16"/></svg></div>
+        <h3>网页通道生文</h3>
+        <p>「内容创作 → 创作工具合集 → 网页通道生文」用你已登录的 AI 网页直接提问、抓回回答生成文章，不消耗 API Token；按小标题 / 列表保留结构，适合 API 额度用完或想用网页端真实回答的场景。</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M13 2L4.5 13H11l-1 9 8.5-11H12z"/></svg></div>
+        <h3>流量复刻</h3>
+        <p>「内容创作 → 创作工具合集 → 流量复刻」把爆文框架复刻成自己的文章：全网爆文复刻 / 批量爆文复刻 / 定时任务中心，可设后台定时生成，无需一直开着插件窗口。</p>
+      </div>
+      <div style="grid-column:1/-1;display:flex;align-items:center;gap:10px;margin:26px 0 2px"><span style="font-size:17px">🚀</span><span style="font-size:16px;font-weight:700">发出去 · 33 个入口统一分发</span><span style="font-size:11px;color:#94a3b8">免密登录 · 错峰发布 · 留痕复盘</span><span style="flex:1;height:1px;background:#e5e7eb"></span></div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></div>
+        <h3>多平台账号管理（文章 / 图文 / 视频 / CMS 四类）</h3>
+        <p>分「文章平台账号 / 图文平台账号 / 视频平台账号 / CMS平台账号」四类（序号各自独立），一站覆盖 33 个主流平台账号，录入登录地址即可自动登录、一键发布。</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><path d="M12 14.5v2.5"/></svg></div>
+        <h3>记住登录 · 免密发布</h3>
+        <p>首次登录记住 Cookie，之后发布自动跳过登录，多平台通用。</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></div>
+        <h3>发布提醒 · 到点催你发</h3>
+        <p>按时间灵活设置多条发布提醒，到点弹通知催你发布，支持推迟与测试。</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <h3>错峰发布 · 防频控</h3>
+        <p>可自定义发布间隔（秒级），批量发布时自动错峰节流，模拟人工节奏，降低平台风控与限流风险。</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M9 17V9a3 3 0 0 1 6 0v8"/><path d="M3 17h18"/><path d="M6 17v-2M18 17v-3"/></svg></div>
+        <h3>发布记录 · 全程留痕</h3>
+        <p>每次发布结果全程留痕，可查看状态与失败原因、按平台筛选、重发失败项。</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M3 21v-5h5"/></svg></div>
+        <h3>稳定发布 · 断点续发</h3>
+        <p>后台常驻运行，浏览器重启后自动断点续发，卡死任务自动复位。</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/><path d="M4 7l4-3 4 3M4 17l4 3 4-3M20 7l-4-3-4 3M20 17l-4 3-4-3"/></svg></div>
+        <h3>自定义发布流程</h3>
+        <p>可视化配置发布步骤，无需写代码即可把任意平台接入自动发布。</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div>
+        <h3>自建平台管理</h3>
+        <p>填写平台名称与编辑器 URL 即可自建平台，内置未覆盖的也能自动发布。</p>
+      </div>
+      <div style="grid-column:1/-1;display:flex;align-items:center;gap:10px;margin:26px 0 2px"><span style="font-size:17px">🔎</span><span style="font-size:16px;font-weight:700">被看见 · 收录查询 / AI 可见度</span><span style="font-size:11px;color:#94a3b8">8 大 AI 平台 · 结果为参考值</span><span style="flex:1;height:1px;background:#e5e7eb"></span></div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4.3-4.3"/></svg></div>
+        <h3>AI 品牌可见度诊断 <span style="font-size:10px;background:#fef3c7;color:#b45309;border-radius:999px;padding:2px 8px;vertical-align:2px;font-weight:600">Beta · 参考值</span></h3>
+        <p>向模型 API 发起场景提问，输出品牌提及率、情绪与链接出现率（参考值）。</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M8 9h4M8 13h6M8 17h8"/></svg></div>
+        <h3>GEO 收录查询 · 三种方式 <span style="font-size:10px;background:#fef3c7;color:#b45309;border-radius:999px;padding:2px 8px;vertical-align:2px;font-weight:600">Beta</span></h3>
+        <p>自动查询 / 网址收录 / 词频曝光三种方式，查品牌在各 AI 的回答表现。</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg></div>
+        <h3>自动查询 · 浏览器自动化 <span style="font-size:10px;background:#dcfce7;color:#15803d;border-radius:999px;padding:2px 8px;vertical-align:2px;font-weight:600">推荐 · 真实会话</span></h3>
+        <p>无需 API Key，用已登录浏览器自动到各 AI 平台提问抓回答，真实会话。</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-6M22 19H2"/></svg></div>
+        <h3>AI 大模型营销报表 <span style="font-size:10px;background:#fef3c7;color:#b45309;border-radius:999px;padding:2px 8px;vertical-align:2px;font-weight:600">Beta · 参考值</span></h3>
+        <p>多张指标卡 + 平台排行 + 趋势图，AI 搜索表现可量化、可导出 CSV。</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-7-10a7 7 0 0 1 14 0c0 5.5-7 10-7 10z"/><circle cx="12" cy="11" r="2.5"/></svg></div>
+        <h3>企业网站诊断 · 配置体检</h3>
+        <p>多维度为官网体检打分，并一键检查各项配置完善度，缺哪补哪。</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 1 5.7 5.7l-8 8a4 4 0 0 1-5.7-5.7z"/><path d="M9.3 17.7a4 4 0 0 1-5.7-5.7l8-8a4 4 0 0 1 5.7 5.7z"/></svg></div>
+        <h3>网页小工具（内置工具箱）</h3>
+        <p>内置二维码、取色器、JSON 格式化、大小写转换等十几种常用网页小工具。</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8" cy="10" r="1.5"/><path d="M21 16l-5-4-4 3-3-2-6 5"/></svg></div>
+        <h3>AI LLMs.txt 生成器</h3>
+        <p>抓取 sitemap 一键生成标准 llms.txt，助力 AI 搜索引擎精准收录引用。</p>
+      </div>
+      <div style="grid-column:1/-1;display:flex;align-items:center;gap:10px;margin:26px 0 2px"><span style="font-size:17px">📁</span><span style="font-size:16px;font-weight:700">管资产 · 素材 / 配图 / 知识库</span><span style="font-size:11px;color:#94a3b8">让内容可复用，而不是发完就丢</span><span style="flex:1;height:1px;background:#e5e7eb"></span></div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></div>
+        <h3>关键词分组管理</h3>
+        <p>关键词按业务分组、开关可控，写作任务精准调用，避免串词串站。</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5L5 21"/></svg></div>
+        <h3>素材库 + 图床</h3>
+        <p>素材分组管理、搜索筛选、分页浏览，图片自动 CDN 加速。</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 8h18"/><path d="M7 12h6M7 16h10"/></svg></div>
+        <h3>文章编辑器（富文本 · 全屏）</h3>
+        <p>专业富文本编辑器，支持排版、素材库选图插入与全屏编辑。</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="9" r="2"/><path d="M21 15l-5-4-4 3-2-1.5L3 18"/></svg></div>
+        <h3>素材配图</h3>
+        <p>发布时可从素材库按数量取图插入正文；平台托管模式由平台图床统一托管，自营模式可接 AI 配图生成。图文并茂、可控。</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg></div>
+        <h3>图片存储 · 模式自适应</h3>
+        <p>图片按模式自动托管：平台图床免配置，自营可接阿里云 / 七牛云。</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><circle cx="17.5" cy="17.5" r="3.5"/></svg></div>
+        <h3>图片采集（素材库）</h3>
+        <p>入口「素材源力 → 素材库 → 图片采集」（仅气泡弹窗可用）：扫描网页图片，宫格预览、批量复制真实链接并导入素材库。</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg></div>
+        <h3>视频采集 · 视频库</h3>
+        <p>入口「素材源力 → 视频库 → 视频采集」（仅气泡弹窗可用）：扫描网页 mp4/webm 等视频直链，勾选复制或导入视频分类；新建视频写作任务可选用视频分组生成视频作品。</p>
+      </div>
+      <div style="grid-column:1/-1;display:flex;align-items:center;gap:10px;margin:26px 0 2px"><span style="font-size:17px">⚙️</span><span style="font-size:16px;font-weight:700">可持续 · 账号 / 额度 / 数据</span><span style="font-size:11px;color:#94a3b8">双模式 · 额度 · 安全 · 备份</span><span style="flex:1;height:1px;background:#e5e7eb"></span></div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></div>
+        <h3>双模式 · 大模型</h3>
+        <p>平台托管免配置；自营可自接主流大模型或任意 OpenAI 兼容接口。</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9h-9z"/><path d="M12 3v9l7-4"/></svg></div>
+        <h3>智能额度管理</h3>
+        <p>平台托管模式按<b>文章/图片双额度</b>计量；自营模式（买断版激活码）为<b>无限额度</b>，自接接口、买断永久使用，无超额暂停。</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4L4.2 7.7l5.4-.8z"/></svg></div>
+        <h3>会员中心</h3>
+        <p>管理激活码、套餐权益与消费记录，买断版用户在此切换自营模式。</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg></div>
+        <h3>账号名称 · 多号清晰管理</h3>
+        <p>账号列表新增「备注」列，新增平台账号时填写的备注（如用途、归属、子账号说明）直接在列表展示，多平台多账号一眼分清。</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+        <h3>数据统计看板</h3>
+        <p>首页一屏掌握：文章生成量、发布量、创作 / 发布任务数、各大模型使用统计与最近发布动态。</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
+        <h3>数据自主掌控</h3>
+        <p>站点、关键词、文章配置存于浏览器本地，隐私与安全由你掌控；图片按所选模式托管到平台图床或你自己的对象存储，数据主权清晰。</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/></svg></div>
+        <h3>一键备份 / 恢复</h3>
+        <p>配置与素材清单整体打包导出，换机或重装后一键还原；云端图片不随重装丢失，迁移零成本。</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="9"/></svg></div>
+        <h3>自动更新提示</h3>
+        <p>自动检测新版本，图标红点 + 弹窗提示，点击即可更新。</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></div>
+        <h3>系统通知 · 进度可见</h3>
+        <p>生成 / 发布完成弹系统通知，进度与结果实时可见、不丢失。</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M9 21h6M12 18v3"/></svg></div>
+        <h3>大窗口工作模式</h3>
+        <p>弹窗右上角「⤢ 大窗口」一键在新标签页展开完整界面，大屏操作更舒展。</p>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h3>7 天免费试用 · 邀请有礼</h3>
+        <p>注册免费试用 7 天，邀请好友双方各得 7 天，满意后激活码买断。</p>
+      </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ============ 支持平台矩阵 ============ -->
+<section id="platforms" class="adv">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">WHY 33 CHANNELS MATTER</div>
+      <h2>33 个平台不是一个数量，是 33 个被看见的机会</h2>
+      <p>不同平台解决不同阶段的信任问题：内容平台沉淀可搜索的文章，社区平台承接讨论与口碑，图文 / 视频平台覆盖碎片化场景，自有 CMS 把内容收回官网。兜客AI 把这些入口放进同一条发布队列，按平台适配写法、错峰发布、统一留痕。</p>
+    </div>
+    <div class="plat-value">
+      <div><i class="p-ic">🧭</i><span>01</span><b>覆盖更多发现路径</b><p>用户可能在搜索、资讯、社区或短视频里遇到你。多渠道覆盖，减少只押一个平台的风险。</p></div>
+      <div><i class="p-ic">✍️</i><span>02</span><b>同一主题，多种表达</b><p>按平台调整标题、结构和配图，不再把一篇稿子硬贴到所有后台，内容更自然、品牌融入更顺。</p></div>
+      <div><i class="p-ic">🔗</i><span>03</span><b>内容沉淀成信源</b><p>持续发布的结构化内容，增加被搜索引擎收录、被 AI 回答引用的机会；结果为参考值，不作效果承诺。</p></div>
+      <div><i class="p-ic">⚙️</i><span>04</span><b>收益不止「省时间」</b><p>账号免密、错峰防频控、发布留痕与失败重发，让分发从人肉操作变成可管理、可复盘的流程。</p></div>
+    </div>
+    <div class="plat-matrix">
+      <div class="plat-col">
+        <div class="plat-col-h on">📝 文章平台账号（23 个 · 已上线）</div>
+        <div class="plat-chips" id="plat-article"></div>
+      </div>
+      <div class="plat-col">
+        <div class="plat-col-h on">🖼️ 图文平台账号（8 个 · 已上线）</div>
+        <div class="plat-chips" id="plat-image"></div>
+      </div>
+      <div class="plat-col">
+        <div class="plat-col-h soon">🎬 视频平台账号（4 个 · 即将上线）</div>
+        <div class="plat-chips" id="plat-video"></div>
+      </div>
+    </div>
+    <p style="text-align:center;margin-top:22px;color:var(--muted);font-size:14px">更多平台陆续接入中，也可在插件内通过「自建平台管理」自助接入任意平台 ▸</p>
+  </div>
+</section>
+<!-- ============ 双模式说明 ============ -->
+<section id="modes" class="modes">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">TWO MODES · ONE PLUGIN</div>
+      <h2>一套插件，两种用法</h2>
+      <p>同一份安装包，开箱即为「平台托管模式」；当你拥有买断版激活码，输入后即升级为「自营模式」。平台托管模式下 AI 大模型与图床由平台统一预置，免配置开箱即用，「高级接口配置」仅对买断版用户开放（非买断版用户看到锁定提示）；自营模式下需自行配置接口与存储。</p>
+    </div>
+    <div class="mode-grid">
+      <div class="mode-card">
+        <h3>🛡 平台托管模式 <span class="tag">默认</span></h3>
+        <div class="mode-sub">开箱即用 · 零运维 · 适合绝大多数用户</div>
+        <ul>
+          <li><span class="ck">✓</span> 大模型由平台统一预置，<b>免配置</b>，开箱切换</li>
+          <li><span class="ck">✓</span> 图床由平台图库统一托管，<b>免配置直传</b></li>
+          <li><span class="lock">🔒</span> 高级接口配置仅对买断版用户开放（非买断版用户看到锁定提示）</li>
+          <li><span class="ck">✓</span> 按<b>文章/图片双额度</b>计量（7 天免费试用 / 激活码套餐）</li>
+          <li><span class="ck">✓</span> 模型与图床稳定性由平台维护，你无感享受</li>
+        </ul>
+      </div>
+      <div class="mode-card self">
+        <h3>⚡ 自营模式 <span class="tag">激活码升级</span></h3>
+        <div class="mode-sub">自接接口 · 无限额度 · 适合买断版用户</div>
+        <ul>
+          <li><span class="ck">✓</span> 输入买断版激活码后自动开启，关闭平台配置</li>
+          <li><span class="ck">✓</span> 「AI大模型配置」可编辑、可自接任意兼容接口</li>
+          <li><span class="ck">✓</span> 「存储接口配置」可编辑、可接阿里云 OSS / 七牛云 / 自建图床</li>
+          <li><span class="ck">✓</span> 文章 / 图片 <b>无限额度</b>，买断永久使用</li>
+          <li><span class="ck">✓</span> 数据完全自持，配置与存储都归你自己</li>
+        </ul>
+      </div>
+    </div>
+    <div class="mode-switch-note">
+      切换方式：在插件激活框输入 <b>买断版激活码</b>，联网校验通过后即从「平台托管模式」切换为「自营模式」，配置入口解锁为可编辑状态；未激活或输入普通激活码则保持平台托管模式。
+    </div>
+  </div>
+</section>
+<!-- ============ 产品优势 ============ -->
+<section id="adv" class="adv">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">WHO IT'S FOR</div>
+      <h2>如果你要对结果负责，这套闭环更适合你</h2>
+      <p>兜客AI 不是给「偶尔写稿的人」准备的一个按钮，而是给需要持续产出、持续分发、持续复盘的人准备的工作流。你真正买的，是一套能把内容变成品牌资产的过程。</p>
+    </div>
+    <div class="adv-grid">
+      <div class="adv-item"><div class="num">1</div><div><h4>企业市场 / 品牌负责人</h4><p>统一品牌口径，把产品价值持续讲给搜索、AI 问答和内容平台里的潜在客户听。</p></div></div>
+      <div class="adv-item"><div class="num">2</div><div><h4>内容 / 新媒体运营</h4><p>把选题、成稿、配图、发布从重复手工变成可批量执行的任务，把时间留给判断与创意。</p></div></div>
+      <div class="adv-item"><div class="num">3</div><div><h4>代运营 / 工作室</h4><p>多客户、多账号、多平台并行，发布过程留痕、失败可重发，交付更有依据。</p></div></div>
+      <div class="adv-item"><div class="num">4</div><div><h4>官网 / SEO / GEO 负责人</h4><p>把内容同步到站群与第三方平台，再用收录查询与 GEO 诊断回看表现，指导下一轮优化。</p></div></div>
+      <div class="adv-item"><div class="num">5</div><div><h4>小团队 / 个体创业者</h4><p>没有专职写手和投放预算，也能维持稳定的内容更新与渠道覆盖，让获客不完全靠人情和运气。</p></div></div>
+      <div class="adv-item"><div class="num">6</div><div><h4>买断 / 自建用户</h4><p>自营模式自接模型与存储，数据自持、额度无限，适合长期规模化运营。</p></div></div>
+    </div>
+  </div>
+</section>
+<!-- ============ 授权与购买 ============ -->
+<section id="license" class="adv">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">LICENSE & PRICING</div>
+      <h2>免费试用 · 激活码买断</h2>
+      <p>新用户注册免费试用 7 天，满意后再用激活码买断；一次激活永久使用，无订阅、无月费。</p>
+    </div>
+    <div class="adv-grid">
+      <div class="adv-item"><div class="num">1</div><div><h4>注册即享 7 天免费试用</h4><p>新用户完成注册即可免费试用 7 天，无需激活码、无需付费，登录就能体验 AI 写作、素材库与多平台发布。试用期内可用「导入外链图」添加外链配图，开通会员后解锁图片上传等全部功能。</p></div></div>
+      <div class="adv-item"><div class="num">2</div><div><h4>激活码永久解锁</h4><p>平台托管模式：输入普通激活码按套餐含固定文章/图片额度永久解锁。自营模式：输入<b>买断版激活码</b>解锁无限额度、开放自接配置。</p></div></div>
+      <div class="adv-item"><div class="num">3</div><div><h4>双额度 / 无限</h4><p>平台托管模式按文章篇数与图片张数分别计量；自营模式（买断版激活码）为文章图片<b>无限额度</b>，自接接口、买断永久。</p></div></div>
+      <div class="adv-item"><div class="num">4</div><div><h4>一码限 3 台设备</h4><p>单个激活码默认可绑定 3 台设备，满足多机协作，也防止被无限传播。</p></div></div>
+      <div class="adv-item"><div class="num">5</div><div><h4>无订阅无月费</h4><p>不同于按月扣费的 SaaS，买断后不再产生任何费用，成本完全可控。</p></div></div>
+      <div class="adv-item"><div class="num">6</div><div><h4>换机可迁移</h4><p>换电脑后用同一激活码重新激活即可，配置与素材一键备份恢复，不丢数据。</p></div></div>
+    </div>
+    <style>
+    .pay-intro{text-align:center;margin:26px 0 16px}
+    .pay-intro b{display:block;font-size:19px;color:var(--ink)}
+    .pay-intro span{display:block;margin-top:6px;color:var(--muted);font-size:14px}
+    .pay-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin:0 0 6px}
+    .pay-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 14px;text-align:center;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:4px;transition:.25s}
+    .pay-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg)}
+    .pay-card .nm{font-size:15px;font-weight:800}
+    .pay-card .pr{color:var(--amber2);font-size:18px;font-weight:800;margin:2px 0}
+    .pay-card .pr b{font-size:26px}
+    .pay-card ul{list-style:none;padding:0;margin:0 0 4px;color:var(--muted);font-size:12.5px;line-height:1.9}
+    /* v5.39.44：套餐卡片补充「适合人群」说明 */
+    .pay-card .cw{margin:2px 0 6px;padding-top:6px;border-top:1px dashed var(--line);color:var(--muted);font-size:11.5px;line-height:1.7;text-align:center}
+    .pay-card .cw b{display:block;color:var(--ink);font-weight:700;margin-bottom:1px}
+    .pay-card .buy{margin-top:auto;width:100%;padding:10px 0;border:none;border-radius:999px;background:linear-gradient(135deg,var(--amber),var(--amber2));color:#3a2400;font-weight:800;font-size:14px;cursor:pointer;transition:.2s}
+    .pay-card .buy:hover{transform:translateY(-1px);box-shadow:0 8px 18px rgba(245,158,11,.35)}
+    .pay-card.agent{border-color:#fbbf24;background:linear-gradient(180deg,#fffbeb,#fff)}
+        /* v5.39.44：买断版把「买断版」这三个字本身做成角标（胶囊）样式（替代原来那个多余的「代理」小标签）；
+       卡片内的套餐介绍文字回归默认样式（与其它套餐一致的灰色小字） */
+    .pay-card.agent{box-shadow:0 10px 30px rgba(245,158,11,.18)}
+    .pay-card.agent .nm{display:inline-block;align-self:center;padding:2px 14px;border-radius:999px;background:#fef3c7;color:#b45309;font-size:13px;font-weight:800}
+    @media(max-width:1100px){.pay-cards{grid-template-columns:repeat(auto-fit,minmax(132px,1fr))}}
+    @media(max-width:720px){.pay-cards{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:440px){.pay-cards{grid-template-columns:repeat(2,1fr);gap:10px}.pay-card{padding:14px 8px;border-radius:12px}.pay-card .nm{font-size:13px}.pay-card .pr b{font-size:20px}.pay-card ul{font-size:11.5px;line-height:1.7}.pay-card .buy{padding:9px 0;font-size:12.5px}}
+    .pay-empty{text-align:center;color:var(--muted);padding:20px 0;font-size:14px}
+    .pay-result{display:none;margin-top:16px;background:#ecfdf5;border:1px solid #6ee7b7;color:#065f46;border-radius:12px;padding:14px 18px;text-align:center;font-size:14.5px;line-height:1.9}
+    .pay-result b{font-weight:800}
+    .pay-result code{display:inline-block;margin:0 10px;padding:6px 14px;background:#fff;border:1px dashed #34d399;border-radius:8px;font-family:ui-monospace,Consolas,monospace;font-size:15px;font-weight:800;letter-spacing:1px;word-break:break-all}
+    .pay-result .pay-copy{padding:7px 16px;border:none;border-radius:999px;background:#10b981;color:#fff;font-weight:700;font-size:13px;cursor:pointer}
+    .pay-result .pay-copy:hover{opacity:.9}
+    </style>
+    <div class="pay-intro">
+      <b>想购买激活码？选套餐、在线支付、即时开通</b>
+      <span>点击下方「立即开通」跳转支付宝付款，支付成功后系统自动发放激活码，复制到插件内「输入激活码」即可使用</span>
+    </div>
+    <div class="pay-cards" id="payCards"><div class="pay-empty">套餐加载中…</div></div>
+    <div class="pay-result" id="payResult"></div>
+  </div>
+</section>
+<!-- ============ 使用流程 ============ -->
+<section id="how">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">HOW IT WORKS</div>
+      <h2>四步跑通一条内容增长闭环</h2>
+      <p>无需技术背景，照着做就能用起来。默认平台托管模式已预置大模型与图床；进阶用户可切自营模式自接接口。</p>
+    </div>
+    <div class="steps">
+      <div class="step"><h4>01 定目标</h4><p>建关键词分组、导入品牌知识库或收藏热点，先决定内容要解决哪个问题。</p></div>
+      <div class="step"><h4>02 批量成稿</h4><p>按主题生成文章 / 图文 / 视频内容，配好图，按平台调整写法与结构。</p></div>
+      <div class="step"><h4>03 一键分发</h4><p>文章 / 图文 / 视频 / CMS 四类账号统一管理，33 个入口错峰发布、结果留痕。</p></div>
+      <div class="step"><h4>04 看反馈再优化</h4><p>用发布记录、收录查询和 GEO 诊断（Beta 参考值）判断下一轮该写什么、该发哪里。</p></div>
+    </div>
+  </div>
+</section>
+<!-- ============ 下载安装 ============ -->
+<section id="download" class="dl">
+  <div class="wrap">
+    <div class="dl-card">
+      <h2>下载兜客AI·自动化内容运营平台</h2>
+      <p class="lead">当前最新版本 <b>v5.39.44</b> · 适用于 360极速浏览器X 等国产 Chromium 内核浏览器 · 默认平台托管（免配置），买断版激活码可升级自营（自接无限）</p>
+      <div class="dl-btns">
+        <a href="#" class="btn btn-primary js-dl" data-dl-guard>⬇ 下载最新版插件 (.crx)</a>
+        <a href="#" class="btn btn-line js-dl-zip" data-dl-guard>⬇ 下载压缩包版插件(.zip)</a>
+      </div>
+      <div id="dlGateTip" style="display:none;margin-top:14px;font-size:13.5px;color:#b45309;background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px 14px;line-height:1.7">
+        🔒 需先注册 / 登录才能下载。点击右上角「注册」或「登录」，完成后即可免费下载安装包。
+      </div>
+      <style>
+        .dl-alt{margin-top:16px;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+        .dl-alt a{display:inline-flex;align-items:center;gap:5px;padding:6px 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-weight:600;font-size:12.5px;transition:.2s}
+        .dl-alt a:hover{border-color:var(--amber);color:var(--amber);transform:translateY(-1px);box-shadow:0 4px 12px rgba(245,158,11,.18)}
+        .dl-alt a em{font-style:normal;color:var(--muted);font-weight:500;font-size:11.5px}
+        .dl-alt a:hover em{color:var(--amber)}
+      </style>
+      <div class="dl-alt">
+        <span>也可从应用商店安装</span>
+        <a href="https://ext.se.360.cn/#/extension-detail?id=fophfimcohfnpgccogfaigeoehmfnhjg" target="_blank" rel="noopener" data-dl-guard>360 应用市场 <em>↗</em></a>
+        <a href="https://microsoftedge.microsoft.com/addons/detail/badklpfjodhpkdibhbejkelekoiindam" target="_blank" rel="noopener" data-dl-guard>微软 Edge 商店 <em>↗</em></a>
+        <span>（商店审核有延迟，版本或落后，最新版以上方 .crx 为准）</span>
+      </div>
+      <div class="note">
+        <b>安装步骤：</b><br>
+        1. 浏览器打开「扩展程序」页面，开启右上角<b>开发者模式</b>。<br>
+        2. 将下载的 <code>.crx</code> 文件<b>拖拽</b>到扩展页面即可安装。<br>
+        3. 升级时直接拖入<b>新版</b> .crx 覆盖安装，配置与素材图片全部保留。<br><br>
+        <b>注意：</b>若你下载到的是 <code>.zip</code> 文件（微软、谷歌浏览器限制 .crx 文件不能直接安装，请下载压缩包版插件(.zip)，），将<b> zip文件解压 </b> 在浏览器插件中心-加载未打包的扩展程序，安装使用。<br><br>
+        <b>⚠️ Edge 浏览器下载提示：</b>Edge 可能提示「<b>无法安全下载</b>」，这仅是浏览器对非商店扩展的默认拦截，兜客 AI 安装包为官方纯净程序，安全可靠！操作：下载列表 → 文件右侧 <code>…</code> → <b>保留</b> → <b>仍然保留</b>，即可正常下载使用。<br><br>
+        <b>💡 关于配置：</b>默认「平台托管模式」下，AI 大模型与图床由平台统一预置，<b>免配置开箱即用</b>，「高级接口配置」仅对买断版用户开放（非买断版用户看到锁定提示），安装注册即直接创作发布；持有<b>买断版激活码</b>输入激活后切换为「自营模式」，需自行配置 AI 大模型与对象存储接口，文章图片转为无限额度。
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ============ 常见问题 ============ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">FAQ</div>
+      <h2>常见问题</h2>
+    </div>
+    <div class="faq">
+      <div class="qa"><h4><span class="q">Q</span> 支持 33 个平台到底有什么用？</h4><p>不是「多一个数字」：不同平台承接用户决策的不同阶段。内容平台适合沉淀可搜索的文章，社区平台适合承接讨论和口碑，图文 / 视频平台覆盖碎片化场景，自有 CMS 把内容收回官网。统一管理这些入口，可以同时拿到渠道覆盖、内容复用和发布留痕，而不是把一篇稿子手动复制到十几个后台。</p></div>
+      <div class="qa"><h4><span class="q">Q</span> 用了之后，能带来什么具体结果？</h4><p>更稳定的内容更新节奏、更可控的多渠道覆盖、更一致的品牌说法，以及可回看的发布与诊断数据。它帮助你增加被搜索引擎收录、被 AI 回答引用的机会，但 GEO 诊断为实验功能（Beta），结果为参考值，不作为流量或转化承诺。</p></div>
+      <div class="qa"><h4><span class="q">Q</span> 这和请人写稿、手动发稿有什么区别？</h4><p>请人写稿解决的是「这一篇」，手动发稿解决的是「这一次」。兜客AI 解决的是「持续」：知识库统一口径，关键词和热点决定写什么，33 个入口统一分发，发布记录再反馈到下一轮选题。你买的是流程和可复用的资产，不只是单篇内容的人工费。</p></div>
+      <div class="qa"><h4><span class="q">Q</span> 默认安装后需要自己申请大模型 API Key 吗？</h4><p>不需要。默认「平台托管模式」下，AI 大模型与图床由平台统一预置与维护，免配置开箱即用，「高级接口配置」仅对买断版用户开放（非买断版用户看到锁定提示），你无需填写任何 API Key，安装注册后即可直接调用平台模型写作。</p></div>
+      <div class="qa"><h4><span class="q">Q</span> 图片存在哪里？需要我自己配图床吗？</h4><p>平台托管模式下不需要：图片由平台统一托管的图床（兜客图库）存储并走 CDN 加速，你无需申请云厂商账号、无需填 Token/地址，素材上传自动直传。切到自营模式后则需自接对象存储。</p></div>
+      <div class="qa"><h4><span class="q">Q</span> 两种模式有什么区别？额度怎么算？</h4><p>平台托管模式（默认）：免配置、AI 大模型与图床由平台统一预置、「高级接口配置」仅对买断版用户开放（非买断版用户看到锁定提示）、按<b>文章额度</b>计量（新用户注册享 <b>7 天免费试用</b>，含试用额度），试用期内可用「导入外链图」添加外链配图，<b>图片上传等会员功能在激活后开放</b>；激活后按套餐额度使用（含图片上传权限）。自营模式（买断版激活码升级）：需自行配置 AI 大模型与对象存储接口、<b>文章图片无限额度</b>。两种模式共用同一份安装包。</p></div>
+      <div class="qa"><h4><span class="q">Q</span> 怎么切换到自营模式？</h4><p>在插件激活框输入<b>买断版激活码</b>，联网校验通过后自动从平台托管模式切换为自营模式：平台配置权限关闭，大模型与存储接口配置解锁为可编辑，需自行填写接口后才能使用，额度转为无限。</p></div>
+      <div class="qa"><h4><span class="q">Q</span> 升级新版会丢失数据吗？</h4><p>不会。插件用同一把密钥打包，你只需把新版 .crx 拖拽覆盖安装，原有配置原样保留；云端图片本就常驻对应图床，更不会丢。</p></div>
+      <div class="qa"><h4><span class="q">Q</span> 账号后台登录要手动操作吗？</h4><p>插件可自动填充账号密码并登录；遇到拼图滑块验证码会自动等待处理，你只需在需要时手动完成滑块。</p></div>
+      <div class="qa"><h4><span class="q">Q</span> 什么是 llms.txt？有什么用？</h4><p><code>llms.txt</code> 是面向 AI 搜索引擎（ChatGPT / Perplexity / Claude 等）的网站内容说明文件。兜客AI内置「AI LLMs.txt 生成器」可一键抓取你的 sitemap、提取各页标题与描述并分组生成标准 <code>llms.txt</code>，下载后上传到网站根目录（与 robots.txt 同级），即可帮助 AI 产品更准确地引用你的站点，提升 AI 流量曝光。</p></div>
+      <!-- DK_CMS_FAQ -->
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="brand"><span class="logo">兜</span> 兜客AI·自动化内容运营平台</div>
+  <div class="kf">
+    <img src="https://18048848.s144i.508usr.com/4/AJABCAAQBBgAIN7-kqIGKO7HpjkwEDgQ.png" alt="客服微信二维码" loading="lazy">
+    <div class="kf-txt">
+      <b>扫码联系客服</b>
+      <span>咨询使用问题 · 购买激活码 · 一对一协助</span>
+    </div>
+  </div>
+  <div>© 2026 兜客AI · 让内容创作和发布自动化 · 双模式（平台托管 / 自营）· 一套插件统一维护</div>
+  <div style="margin-top:8px;color:#6b7396">当前版本 v5.39.44</div>
+  <div style="margin-top:10px"><a href="https://www.vdouk.cn/sitemap.html" style="color:#9aa3c7;text-decoration:none" title="sitemap.html 网页版网站地图（人工浏览，一页全展示）">网站地图（网页版）</a> ｜ <a href="https://www.vdouk.cn/sitemap.xml" style="color:#9aa3c7;text-decoration:none" title="sitemap.xml（搜索引擎用）">XML地图</a> ｜ <a href="https://www.vdouk.cn/llms.txt" style="color:#9aa3c7;text-decoration:none" title="llms.txt">网站说明</a> ｜ <a href="https://www.vdouk.cn/robots.txt" style="color:#9aa3c7;text-decoration:none" title="robots.txt">爬虫协议</a> ｜ <a href="https://ai.vdouk.cn/privacy.html" target="_blank" rel="noopener" style="color:#9aa3c7;text-decoration:none">隐私政策</a></div>
+  <div style="margin-top:8px"><a id="icpBeian" href="https://beian.miit.gov.cn/" target="_blank" rel="noopener" style="color:#9aa3c7;text-decoration:none">皖ICP备20007850号-8</a></div>
+</footer>
+<script>
+/* 核心功能：把 5 个分组的平铺 grid 重组成「左侧纵向标签 + 右侧面板」，不动卡片内容 */
+(function(){
+  var grid = document.querySelector('#features .grid'); if(!grid) return;
+  var nodes = Array.prototype.slice.call(grid.children), groups = [], cur = null;
+  nodes.forEach(function(el){
+    var st = el.getAttribute('style') || '';
+    if (st.indexOf('grid-column:1/-1') >= 0) { cur = {title: el, cards: []}; groups.push(cur); }
+    else if (cur) { cur.cards.push(el); }
+  });
+  if (groups.length < 2) return;
+  var layout = document.createElement('div'); layout.className = 'dk-ft-layout';
+  var side = document.createElement('div'); side.className = 'dk-ft-side';
+  var main = document.createElement('div'); main.className = 'dk-ft-main';
+  groups.forEach(function(g, i){
+    var spans = g.title.querySelectorAll('span');
+    var ico = spans[0] ? spans[0].textContent.trim() : '';
+    var full = spans[1] ? spans[1].textContent.trim() : '功能';
+    var short = full.split('\u00b7')[0].trim();
+    var btn = document.createElement('button');
+    btn.type = 'button'; btn.className = 'dk-ft-tab' + (i === 0 ? ' on' : '');
+    btn.title = full;
+    btn.innerHTML = '<span class="dk-ft-ico">' + ico + '</span><span>' + short + '</span>';
+    var panel = document.createElement('div');
+    panel.className = 'dk-ft-panel' + (i === 0 ? ' on' : '');
+    g.cards.forEach(function(c){ panel.appendChild(c); });
+    btn.addEventListener('click', function(){
+      side.querySelectorAll('.dk-ft-tab').forEach(function(b){ b.classList.remove('on'); });
+      main.querySelectorAll('.dk-ft-panel').forEach(function(p){ p.classList.remove('on'); });
+      btn.classList.add('on'); panel.classList.add('on');
+    });
+    side.appendChild(btn); main.appendChild(panel);
+  });
+  grid.parentNode.insertBefore(layout, grid);
+  layout.appendChild(side); layout.appendChild(main);
+  grid.style.display = 'none';
+})();
+</script>
+<script>
+/* 备案号：优先取后台「基本设置」icp_beian，失败则保留默认 */
+(function(){var el=document.getElementById('icpBeian');if(!el)return;var u=el.getAttribute('href');fetch('api.php?path=/settings').then(function(r){return r.json();}).then(function(d){var v=d&&d.settings&&d.settings.basic&&d.settings.basic.icp_beian;if(v){el.textContent=v;}}).catch(function(){});})();
+</script>
+<script>
+  /* =========================================================
+     统一版 .crx 下载地址（上传到虚拟主机 xiazai/ 目录后生效）
+     ========================================================= */
+  var CRX_URL = 'https://www.vdouk.cn/xiazai/doukeai-v5.39.44.crx';
+  var ZIP_URL = 'https://www.vdouk.cn/xiazai/doukeai-v5.39.44.zip';
+  document.addEventListener('DOMContentLoaded', function(){
+    /* 下载门禁：仅已登录时写入真实下载地址；未登录由 dkauth.js 跳转注册页 */
+    var logged = !!(window.DKAuth && DKAuth.isLoggedIn());
+    var gateTip = document.getElementById('dlGateTip');
+    if (gateTip) gateTip.style.display = logged ? 'none' : 'block';
+    if (logged) {
+      var links = document.querySelectorAll('.js-dl');
+      for (var i=0;i<links.length;i++){ links[i].setAttribute('href', CRX_URL); }
+      var zips = document.querySelectorAll('.js-dl-zip');
+      for (var i=0;i<zips.length;i++){ zips[i].setAttribute('href', ZIP_URL); }
+    }
+    /* 支持平台矩阵：与插件内置 DK_PLATFORMS 同步 */
+    var PLATFORMS = [
+      {name:"网易",icon:"网",color:"#d40000",img:"icons/p/netease.jpg",kind:"article"},
+      {name:"搜狐",icon:"搜",color:"#e60012",img:"icons/p/sohu.ico",kind:"article"},
+      {name:"百家号",icon:"百",color:"#1e87f0",img:"icons/p/baijiahao.png",kind:"article"},
+      {name:"头条号",icon:"头",color:"#f04142",img:"icons/p/toutiao.ico",kind:"article"},
+      {name:"知乎",icon:"知",color:"#0084ff",img:"icons/p/zhihu.ico",kind:"article"},
+      {name:"微博文章",icon:"微",color:"#e6162d",img:"icons/p/weibo.ico",kind:"article"},
+      {name:"东方财富网",icon:"东",color:"#d9001b",img:"icons/p/eastmoney.ico",kind:"article"},
+      {name:"公众号文章",icon:"信",color:"#07c160",img:"icons/p/weixin.png",kind:"article"},
+      {name:"美篇",icon:"美",color:"#ff6b35",img:"icons/p/meipian.ico",kind:"article"},
+      {name:"CSDN",icon:"C",color:"#fc5531",img:"icons/p/csdn.png",kind:"article"},
+      {name:"企鹅号",icon:"企",color:"#1e93ff",img:"icons/p/qq.png",kind:"article"},
+      {name:"简书",icon:"简",color:"#2e963f",img:"icons/p/jianshu.ico",kind:"article"},
+      {name:"什么值得买",icon:"值",color:"#f04848",img:"icons/p/smzdm.ico",kind:"article"},
+      {name:"一点号",icon:"一",color:"#ff4d4f",img:"icons/p/yidianzixun.ico",kind:"article"},
+      {name:"掘金",icon:"掘",color:"#1e80ff",img:"icons/p/juejin.ico",kind:"article"},
+      {name:"快传号",icon:"快",color:"#00b96b",img:"icons/p/kuaichuan.ico",kind:"article"},
+      {name:"大鱼号",icon:"鱼",color:"#ff6a00",img:"icons/p/dayu.png",kind:"article"},
+      {name:"市值风云",icon:"云",color:"#c8161d",img:"icons/p/wogoo.jpg",kind:"article"},
+      {name:"蟠龙网",icon:"蟠",color:"#2563eb",img:"icons/p/panlong.png",kind:"article"},
+      {name:"哔哩哔哩",icon:"B",color:"#fb7299",img:"icons/p/bili.ico",kind:"article"},
+      {name:"自助建站",icon:"自",color:"#667eea",kind:"article"},
+      {name:"商城系统",icon:"商",color:"#ff7a18",kind:"article"},
+      {name:"腾讯开发者社区",icon:"腾",color:"#0052d9",img:"icons/p/tengxunyun.png",kind:"article"},
+      {name:"公众号贴图",icon:"信",color:"#07c160",img:"icons/p/weixin.png",kind:"image"},
+      {name:"抖音图文",icon:"抖",color:"#161823",img:"icons/p/douyin.ico",kind:"image"},
+      {name:"快手图文",icon:"快",color:"#ff4906",img:"icons/p/kuaishou.ico",kind:"image"},
+      {name:"视频号图文",icon:"视",color:"#07c160",img:"icons/p/shipinhao.png",kind:"image"},
+      {name:"百度贴吧",icon:"贴",color:"#2d64ff",img:"icons/p/tieba.png",kind:"image"},
+      {name:"闲鱼",icon:"闲",color:"#ff6a00",img:"https://img.alicdn.com/tfs/TB19WObTNv1gK0jSZFFXXb0sXXa-144-144.png",kind:"image"},
+      {name:"小红书笔记",icon:"红",color:"#ff2442",img:"icons/p/xiaohongshu.png",kind:"image"},
+      {name:"今日头条微头条",icon:"微",color:"#f04142",img:"https://sf1-cdn-tos.toutiaostatic.com/obj/ttfe/pgcfe/sz/mp_logo.png",kind:"image"},
+      {name:"搜狐动态",icon:"动",color:"#e60012",img:"https://statics.itc.cn/mp-new/icon/1.1/favicon.ico",kind:"image"},
+      {name:"百家号动态",icon:"动",color:"#1e87f0",img:"https://pic.rmb.bdstatic.com/10e1e2b43c35577e1315f0f6aad6ba24.vnd.microsoft.icon",kind:"image"},
+      {name:"抖音短视频",icon:"抖",color:"#161823",img:"icons/p/douyin.ico",kind:"video"},
+      {name:"快手短视频",icon:"快",color:"#ff4906",img:"icons/p/kuaishou.ico",kind:"video"},
+      {name:"视频号短视频",icon:"视",color:"#07c160",img:"icons/p/shipinhao.png",kind:"video"},
+      {name:"哔哩哔哩视频",icon:"B",color:"#fb7299",img:"icons/p/bili.ico",kind:"video"}
+    ];
+    function chip(p){
+      var ico = p.img ? '<img src="'+p.img+'" alt="" style="width:20px;height:20px;border-radius:6px;object-fit:contain;flex:0 0 auto;box-shadow:0 1px 3px rgba(15,23,42,.15)">' : '<i style="background:'+p.color+'">'+p.icon+'</i>';
+      return '<span class="plat-chip">'+ico+p.name+'</span>';
+    }
+    ["article","image","video"].forEach(function(k){
+      var box = document.getElementById('plat-'+k);
+      if (box) box.innerHTML = PLATFORMS.filter(function(p){ return p.kind===k; }).map(chip).join('');
+    });
+    var soonBox = document.getElementById('plat-soon');
+    if (soonBox) soonBox.innerHTML = '';
+  });
+</script>
+<script>
+  /* ====== 授权板块：在线购买套餐卡片（数据来自 /license/pay.php?action=pkgs，后台改套餐自动同步） ====== */
+  /* v5.39.44：套餐「适合人群」——后端下发 crowd 优先，缺失时按套餐名兜底 */
+  var DK_CROWD={"体验版":"想简单测试功能，少量试用","标准版":"中小企业，日常内容运营，产出量一般","高级版":"企业内容矩阵，多账号高频发文","旗舰版":"中大型企业、小代运营工作室","至尊版":"大批量内容产出的团队","买断版":"代运营、有自有 API、需要无限额度"};
+  function dkCrowd(p){p=p||{};var c=String(p.crowd||'').trim();if(c)return c;c=DK_CROWD[String(p.name||'').trim()]||'';if(c)return c;return p.edition==='agent'?DK_CROWD["买断版"]:'按额度选档，额度越大越适合高频批量运营';}
+  (function(){
+    function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+    var box=document.getElementById('payCards');
+    if(!box)return;
+    fetch('/license/pay.php?action=pkgs').then(function(r){return r.json();}).then(function(d){
+      if(!d||!d.ok||!d.packages||!d.packages.length){box.innerHTML='<div class="pay-empty">暂无可购买套餐，请加客服微信咨询</div>';return;}
+      box.innerHTML=d.packages.map(function(p){
+        var agent=p.edition==='agent';
+        var li=agent
+          ?['自定义接入大模型','自定义对接云存储','文章/图片：不限量','有效期：永久有效']
+          :['文章额度：'+(p.article_limit<0?'不限':p.article_limit+' 篇'),
+            '图片额度：'+(p.image_limit<0?'不限':p.image_limit+' 张'),
+            '有效期：'+(p.duration_days>0?p.duration_days+' 天':'永久有效'),
+            '内置大模型+图床存储'];
+        return '<div class="pay-card'+(agent?' agent':'')+'">'
+          +'<div class="nm">'+esc(p.name)+'</div>'
+          +'<div class="pr">￥<b>'+dkFmtPrice(p.price)+'</b></div>'
+          +'<ul><li>'+li.join('</li><li>')+'</li></ul>'
+          +'<div class="cw"><b>适合人群</b>'+esc(dkCrowd(p))+'</div>'
+          +'<button class="buy" onclick="dkBuy('+p.id+',this)">立即开通</button>'
+          +'</div>';
+      }).join('');
+    }).catch(function(){ if(box)box.innerHTML='<div class="pay-empty">套餐加载失败，请刷新重试</div>'; });
+  })();
+  function dkBuy(id,btn){
+    btn.disabled=true;btn.textContent='正在创建订单…';
+    var w=window.open('about:blank'); // 同步先开新标签页，避免异步回调被浏览器拦截
+    fetch('/license/pay.php?action=create',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pkg_id:id,way:'page'})})
+      .then(function(r){return r.json();})
+      .then(function(d){
+        if(d&&d.ok&&d.pay_url){
+          w.location.href=d.pay_url;
+          // 记录待支付订单，首页轮询查单，付款成功后直接在本板块展示激活码
+          try{var o=JSON.parse(localStorage.getItem('dk_orders')||'[]');o.unshift({no:d.order_no,t:Date.now()});localStorage.setItem('dk_orders',JSON.stringify(o.slice(0,5)));}catch(e){}
+        }
+        else{if(w)w.close();btn.disabled=false;btn.textContent='立即开通';alert((d&&d.msg)?d.msg:'创建订单失败，请稍后重试');}
+      })
+      .catch(function(){if(w)w.close();btn.disabled=false;btn.textContent='立即开通';alert('网络异常，请稍后重试');});
+  }
+  /* ====== 首页支付结果轮询：付款成功后在授权板块直接展示激活码 ====== */
+  /* v5.39.44：价格去掉多余的 .00（19.90 → 19.9，198.00 → 198），避免用户觉得更贵 */
+  function dkFmtPrice(v){var s=(Number(v)||0).toFixed(2);return s.replace(/0+$/,'').replace(/\.$/,'');}
+  function dkEsc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+  function dkPending(){try{return JSON.parse(localStorage.getItem('dk_orders')||'[]');}catch(e){return [];}}
+  function dkSavePending(l){try{localStorage.setItem('dk_orders',JSON.stringify(l));}catch(e){}}
+  function dkShowPayResult(no,code,hidden,kind){
+    var el=document.getElementById('payResult');if(!el)return;
+    var isAddon=(parseInt(kind||0,10)===1);
+    el.style.display='block';
+    if(hidden){
+      el.innerHTML='<b>🎉 支付成功！</b><span style="margin-left:8px">你的兜客AI 插件已自动开通会员，打开插件「会员用户中心 → 激活信息」即可查看套餐与激活码。</span>';
+    }else{
+      // v5.39.44：加量包订单文案不同；无论哪种都给出「追加额度 / 激活码详情」入口
+      el.innerHTML='<b>'+(isAddon?'🎉 加量包支付成功！额度已到账：':'🎉 支付成功！你的激活码：')+'</b><code id="dkPayCode">'+dkEsc(code)+'</code>'
+        +'<button class="pay-copy" onclick="dkCopyCode(this)">复制激活码</button>'
+        +'<div style="margin-top:6px;font-size:12.5px;color:#047857">'
+        +(isAddon?'额度已叠加到该激活码，有效期与主套餐同步':'打开兜客AI 插件 → 输入激活码，即可开通会员')+'</div>'
+        +'<div style="margin-top:8px"><a href="/license/pay.php?action=code&code='+encodeURIComponent(code)+'" target="_blank" style="font-size:12.5px;color:#2563eb;text-decoration:underline">'+(isAddon?'查看激活码额度':'额度不够？追加增量包 →')+'</a></div>';
+    }
+    dkSavePending(dkPending().filter(function(o){return o.no!==no;}));
+  }
+  function dkCopyCode(btn){
+    var t=document.getElementById('dkPayCode').textContent;
+    if(navigator.clipboard){navigator.clipboard.writeText(t);btn.textContent='已复制 ✓';setTimeout(function(){btn.textContent='复制激活码';},2500);}
+  }
+  function dkPollOrders(){
+    var list=dkPending().filter(function(o){return Date.now()-o.t<30*60*1000;}); // 30 分钟内的待支付单
+    dkSavePending(list);
+    if(!list.length)return;
+    list.forEach(function(o){
+      fetch('/license/pay.php?action=query&order_no='+encodeURIComponent(o.no))
+        .then(function(r){return r.json();})
+        .then(function(d){
+          if(d&&d.ok&&d.status==='paid'){
+            if(d.license_code){dkShowPayResult(o.no,d.license_code,false,d.kind);}
+            else if(d.code_hidden){dkShowPayResult(o.no,'',true);}
+          }
+        }).catch(function(){});
+    });
+  }
+  setInterval(dkPollOrders,4000);dkPollOrders();
+</script>
+</body>
+</html>
