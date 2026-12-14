@@ -6,8 +6,10 @@
 兜客CMS 是一套面向企业官网、内容站与城市分站的 PHP 站群内容管理系统。它把「多站点管理 + 内容创作 + 搜索引擎/AI 搜索优化 + 询盘转化 + 自助升级」放在同一个后台里，适合需要批量建设地区分站、持续产出内容并统一维护的团队使用。
 
 **免费使用，无需授权码。**
+<img width="1280" height="681" alt="企业微信截图_20261215002747" src="https://github.com/user-attachments/assets/4e1a2dfc-ea8d-4f3e-9de4-70996c8d6588" />
 
 ---
+
 
 ## 它解决什么问题
 
@@ -19,6 +21,7 @@
 4. 最后把询盘、投诉、素材和统计收进同一个后台，形成可复用的内容和客户资产。
 
 ---
+<img width="2560" height="1361" alt="image" src="https://github.com/user-attachments/assets/f5f7b8ae-5979-4c4e-8a1b-734d5fd7076d" />
 
 ## 核心能力
 
@@ -92,6 +95,10 @@
 - 明细与按天归档结合，保留历史总数同时控制表体积。
 
 ---
+<img width="1280" height="681" alt="企业微信截图_20261215002823" src="https://github.com/user-attachments/assets/870a9085-883e-406c-b948-6ff3ab6bca6b" />
+<img width="1280" height="681" alt="企业微信截图_20261215003603" src="https://github.com/user-attachments/assets/9f548dec-1cd2-4c55-afd2-0cc7142e3fc8" />
+<img width="1280" height="681" alt="企业微信截图_20261215003622" src="https://github.com/user-attachments/assets/7315fda8-1790-4745-85cc-a72a97eb080e" />
+
 
 ## 技术栈
 
@@ -100,7 +107,7 @@
 - **前端**：原生 HTML / CSS / JavaScript，无前端构建依赖
 - **Web 服务器**：Apache 或 Nginx
 - **扩展**：`pdo_mysql`、`mbstring`、`curl`（推荐开启）
-- **架构**：轻量单入口后台 + 模块化函数库，便于部署在普通虚拟主机
+- **架构**：轻量单入口后台 + 模块化函数库，便于部署在普通虚拟主机或服务器
 
 ---
 
