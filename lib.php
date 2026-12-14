@@ -1415,8 +1415,16 @@ function cms_setting_save($k, $v) {
     if (isset($GLOBALS['_cms_settings_cache']) && is_array($GLOBALS['_cms_settings_cache'])) $GLOBALS['_cms_settings_cache'][$k] = (string)$v;
 }
 // 商业许可要求的页脚署名：所有由兜客CMS生成的站点都必须保留，禁止去除。
+// 版本号从站点根目录 version.txt 实时读取，读不到则不显示版本号，绝不写死。
+function cms_footer_credit_version() {
+    $f = __DIR__ . '/version.txt';
+    if (!is_file($f)) return '';
+    $v = trim((string)@file_get_contents($f));
+    return preg_match('/^[\w.\-]{1,20}$/', $v) ? $v : '';
+}
 function cms_footer_credit_html() {
-    return '<div class="dk-credit">本站基于：<a href="https://www.vdouk.cn/cms/index.html" target="_blank" rel="noopener noreferrer">兜客CMS城市分站建站系统</a>搭建V1.1</div>';
+    $v = cms_footer_credit_version();
+    return '<div class="dk-credit">本站基于：<a href="https://www.vdouk.cn/cms/index.html" target="_blank" rel="noopener noreferrer">兜客CMS城市分站建站系统</a>搭建' . ($v !== '' ? ' ' . cms_e($v) : '') . '</div>';
 }
 
 // ==================== 多语言（v2026.09.29：中英文切换）====================

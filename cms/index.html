@@ -244,7 +244,7 @@ footer a{color:#9aa3c7;text-decoration:none}
   <div>GEO / SEO 城市站群 · 搜索与 AI 问答双入口 · 千站同步 · 询盘商机不漏接</div>
   <div style="margin-top:12px"><a href="/">← 返回兜客AI 官网</a> ｜ <a href="/cms/jiaocheng.html">兜客CMS 部署教程</a></div>
   <div style="margin-top:10px;color:#6b7396">© 2026 兜客AI · 兜客CMS 城市分站站群系统</div>
-  <div style="margin-top:8px;color:#6b7396">本站基于：<a href="https://www.vdouk.cn/cms/index.html" target="_blank" rel="noopener noreferrer">兜客CMS城市分站建站系统</a>搭建V1.1</div>
+  <div style="margin-top:8px;color:#6b7396">本站基于：<a href="https://www.vdouk.cn/cms/index.html" target="_blank" rel="noopener noreferrer">兜客CMS城市分站建站系统</a>搭建<span id="dkCmsCreditVer"></span></div>
 </div></footer>
 
 <script>
@@ -263,6 +263,16 @@ footer a{color:#9aa3c7;text-decoration:none}
     }
   });
 })();
+</script>
+<script>
+/* 页脚版权版本号：从站点根目录 version.txt 读取，读不到则不显示，不写死 */
+fetch('/version.txt', {cache:'no-store'}).then(function(r){return r.ok ? r.text() : '';}).then(function(t){
+  var v = (t || '').trim();
+  if (v && /^[\w.\-]{1,20}$/.test(v)) {
+    var el = document.getElementById('dkCmsCreditVer');
+    if (el) el.textContent = ' ' + v;
+  }
+}).catch(function(){});
 </script>
 </body>
 </html>
