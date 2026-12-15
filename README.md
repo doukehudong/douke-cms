@@ -95,7 +95,7 @@
 - 明细与按天归档结合，保留历史总数同时控制表体积。
 
 ---
-<img width="1280" height="681" alt="企业微信截图_20261215002823" src="https://github.com/user-attachments/assets/870a9085-883e-406c-b948-6ff3ab6bca6b" />
+<img width="1280" height="681" alt="演示图-兜客CMS后台首页 png" src="https://github.com/user-attachments/assets/cc994eb0-f26c-466a-ac43-153b51943e8b" />
 <img width="1280" height="681" alt="企业微信截图_20261215003603" src="https://github.com/user-attachments/assets/9f548dec-1cd2-4c55-afd2-0cc7142e3fc8" />
 <img width="1280" height="681" alt="企业微信截图_20261215003622" src="https://github.com/user-attachments/assets/7315fda8-1790-4745-85cc-a72a97eb080e" />
 
